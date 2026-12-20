@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Raja Kumar, AI and software engineer</title>
-<meta name="description" content="Portfolio of Raja Kumar, a final-year AI and ML engineering student in Bangalore. Encrypted mobile apps and legal AI.">
+<meta name="description" content="Portfolio of Raja Kumar, a final-year AI and ML engineering student in Bangalore. Encrypted mobile apps, legal AI, deep learning and big data projects.">
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050608'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23cfe0ff' stroke-width='2' stroke-dasharray='2 2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,6 +95,25 @@ dialog{--p:#05060b;--t:#e8ecf2}
 h2{font:400 clamp(30px,4.6vw,66px)/1.05 var(--sans);letter-spacing:-.035em}
 h3{font-size:clamp(16px,1.4vw,19px);line-height:1.35;margin-bottom:10px;font-weight:500}
 .lead{font-size:clamp(18px,1.8vw,24px);line-height:1.45;max-width:32em;margin-top:22px;color:#c9d0da;text-wrap:pretty}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(36px,5vw,60px);border-block:1px solid var(--line);padding:26px 0}
+.stats b{display:block;font:400 clamp(30px,4vw,54px)/1 var(--sans);letter-spacing:-.03em;text-shadow:0 0 30px #cfe0ff44;margin-bottom:8px}
+.stats span{font:400 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);margin-top:clamp(36px,5vw,60px)}
+.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);box-shadow:0 30px 80px #000}
+.shots figcaption{margin-top:12px;font-size:13px;color:var(--dim)}
+.pipe{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:clamp(36px,5vw,56px)}
+.pipe li{flex:1 1 140px;position:relative;border:1px solid var(--line);padding:14px 16px;font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.pipe li+li::before{content:"→";position:absolute;left:-12px;top:50%;translate:-50% -50%;color:#cfe0ff}
+.pipe small{display:block;margin-top:6px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--dim)}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(18px,3vw,40px);margin-top:clamp(40px,5vw,70px)}
+.flow{display:grid;gap:8px;align-content:start}
+.flow button{display:flex;gap:14px;align-items:center;min-height:48px;padding:12px 16px;border:1px solid var(--line);font:500 12px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-align:left;color:var(--dim);transition:color .2s,border-color .2s,background .2s}
+.flow button span{color:#cfe0ff88}
+.flow button:hover{color:var(--ink)}
+.flow button[aria-pressed=true]{color:var(--ink);border-color:#cfe0ffaa;background:#cfe0ff10;box-shadow:0 0 24px #cfe0ff1a}
+.mrout{border:1px solid var(--line);background:#070a10;padding:clamp(20px,3vw,34px);min-height:250px}
+.mrout code{display:block;margin:16px 0;font:400 clamp(13px,1.3vw,16px)/1.65 var(--mono);color:#9fc0ff;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 0 18px #6f9cff55}
+.mrout p{color:#b4bcc7}
 .kind{font:400 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
 .kind::before{content:"+ "}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 4vw;margin-top:clamp(44px,6vw,80px);border-top:1px solid var(--line);padding-top:34px}
@@ -133,6 +152,7 @@ dt{font:400 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;c
 .mail{display:inline-block;font-size:clamp(20px,4.4vw,58px);letter-spacing:-.03em;margin:34px 0;text-underline-offset:.16em;text-decoration-thickness:1px;text-shadow:0 0 30px #cfe0ff44}
 
 @media(max-width:860px){
+  .mr,.shots{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .facts,.desk{grid-template-columns:minmax(0,1fr)}
  .relay{grid-template-columns:minmax(0,340px);justify-content:center}.scr{min-height:290px}.cipher{min-height:6em}
  dl div{grid-template-columns:minmax(0,1fr)}
@@ -208,6 +228,36 @@ dt{font:400 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;c
   <div class="foot"><p>Next.js, Tailwind CSS, Django REST, LangChain, FAISS, ChromaDB, InLegalBERT, PostgreSQL</p></div>
 </div></dialog>
 
+<dialog id="spam" aria-labelledby="t5"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
+  <p class="kind">7th-semester project, deep learning</p><h2 id="t5">Spam Message Detection with LSTM</h2>
+  <p class="lead">A web app that reads a text message or an email and says whether it’s spam, with a confidence score. It runs on your own computer, and it can watch a real inbox without changing anything in it.</p>
+  <div class="stats"><div><b>98.4%</b><span>Test accuracy</span></div><div><b>97.1%</b><span>Precision</span></div><div><b>90.6%</b><span>Recall</span></div><div><b>93.8%</b><span>F1 score</span></div></div>
+  <div class="shots">
+    <figure><img src="img/spam-check.jpg" width="1400" height="933" loading="lazy" alt="The Spam Message Detector app marking a fake free-iPhone prize message as spam with 99.8% confidence."><figcaption>Checking a message: a fake prize offer, flagged as spam at 99.8% confidence.</figcaption></figure>
+    <figure><img src="img/spam-performance.jpg" width="1400" height="933" loading="lazy" alt="The app’s performance tab: accuracy per epoch for training and validation, and a confusion matrix of 962, 4, 14 and 135."><figcaption>Accuracy per epoch and the confusion matrix on 1,115 test messages.</figcaption></figure>
+  </div>
+  <ol class="pipe" aria-label="Model layers, in order"><li>Text vectorisation<small>5,000 words, 50 tokens</small></li><li>Embedding<small>32 dimensions</small></li><li>LSTM<small>64 units</small></li><li>Dropout<small>0.3</small></li><li>Dense<small>Sigmoid output</small></li></ol>
+  <div class="facts">
+    <div><h3>Reads words in order</h3><p>An LSTM reads a message as a sequence, so the context around a word counts. Trained on 5,572 SMS messages with an 80/20 split and early stopping.</p></div>
+    <div><h3>Checks a real inbox, safely</h3><p>A second LSTM, trained on 30,422 Enron emails (98.7% test accuracy), reads Gmail, Yahoo or Zoho in read-only mode. Sender checks (DMARC and DKIM) mark real promotions “check” instead of spam.</p></div>
+    <div><h3>Honest about its limits</h3><p>The SMS data is from 2012 and mostly from the UK, so newer scams like fake KYC or UPI messages can slip through. Retraining on recent Indian data is the next step.</p></div>
+  </div>
+  <div class="foot"><p>Python, TensorFlow, Keras, Streamlit, IMAP</p><div class="acts"><a class="btn line" href="https://github.com/Rajakumar45/spam_app" target="_blank" rel="noopener">Code on GitHub</a></div></div>
+</div></dialog>
+
+<dialog id="transactions" aria-labelledby="t6"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
+  <p class="kind">Big Data Analytics mini project</p><h2 id="t6">Customer Transaction Analysis</h2>
+  <p class="lead">Finds who spends the most, what sells and where, across 50,000 purchases. It runs on a MapReduce engine written in Python with a web dashboard on top, and the same jobs can run on a real Hadoop cluster.</p>
+  <div class="mr"><div class="flow" id="flow" role="group" aria-label="MapReduce steps"></div><div class="mrout" id="mrout" aria-live="polite"></div></div>
+  <p class="note" style="margin-top:28px">Follow one customer’s purchases through the pipeline. Select a step.</p>
+  <div class="facts">
+    <div><h3>Its own MapReduce engine</h3><p>It splits the data, runs mappers in separate processes, combines, partitions by hash, shuffles and sorts, then reduces. Every phase is timed and counted.</p></div>
+    <div><h3>Eight analyses, two chained</h3><p>Customer spending, category revenue, monthly trends, city sales, payment methods, top products and high-value orders. Segmentation chains two jobs to sort customers into Platinum, Gold, Silver and Bronze.</p></div>
+    <div><h3>Less data moved</h3><p>The combiner cuts the pairs sent to the reducers from 50,000 to about 7,900, around 84% less. The dashboard shows this for every job.</p></div>
+  </div>
+  <div class="foot"><p>Python, multiprocessing, Flask, SQLite, Chart.js, Hadoop Streaming</p><div class="acts"><a class="btn line" href="https://github.com/Rajakumar45/customer-transaction-analysis" target="_blank" rel="noopener">Code on GitHub</a></div></div>
+</div></dialog>
+
 <dialog id="about" aria-labelledby="t3"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
   <h2 id="t3">Curious about the whole stack</h2>
   <p class="lead">I’m studying computer science with AI and ML at AMC Engineering College in Bangalore, graduating in 2027. I like problems where the model, the interface and the security all have to hold up together.</p>
@@ -227,9 +277,10 @@ dt{font:400 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;c
   <h2 id="t4">Skills</h2>
   <dl>
     <div><dt>Languages</dt><dd>Python, C++, TypeScript, JavaScript</dd></div>
-    <div><dt>AI and ML</dt><dd>Retrieval-augmented generation, NLP, LangChain, InLegalBERT, FAISS, ChromaDB</dd></div>
+    <div><dt>AI and ML</dt><dd>Retrieval-augmented generation, NLP, LSTM networks, TensorFlow, Keras, LangChain, InLegalBERT, FAISS, ChromaDB</dd></div>
     <div><dt>Web and mobile</dt><dd>React, Next.js, Tailwind CSS, React Native with Expo</dd></div>
-    <div><dt>Backend</dt><dd>Django, Django REST Framework, Supabase, PostgreSQL</dd></div>
+    <div><dt>Backend</dt><dd>Django, Django REST Framework, Flask, Supabase, PostgreSQL, SQLite</dd></div>
+    <div><dt>Data</dt><dd>MapReduce, Hadoop Streaming, Streamlit, Chart.js</dd></div>
     <div><dt>Certificates</dt><dd>Ethical Hacking (HackerX), Embedded Systems (Simplilearn), Claude Certification (Anthropic)</dd></div>
     <div><dt>I speak</dt><dd>English, Hindi, Kannada</dd></div>
   </dl>
@@ -254,6 +305,18 @@ function route(){
 for(const d of panels)d.addEventListener('cancel',e=>{e.preventDefault();location.hash=''});
 addEventListener('hashchange',route);route();
 
+
+// Customer Transaction Analysis: one customer's purchases through MapReduce
+const MR=[
+  ['Split','The 50,000-row file is cut into chunks, one for each mapper process.','T001, C001, Riya, … , 1200\nT014, C001, Riya, … , 800\nT087, C001, Riya, … , 500'],
+  ['Map','Each mapper turns a purchase into a key and a value: the customer, and the amount with a count of one.','T001,C001,Riya,…,1200\n→ ("C001|Riya", (1200, 1))'],
+  ['Combine','Inside each mapper, pairs with the same key are added up before anything is sent on.','("C001|Riya", [(1200,1), (800,1)])\n→ ("C001|Riya", (2000, 2))'],
+  ['Shuffle and sort','A hash of the key, crc32(key) % R, picks the reducer, so every pair for this customer lands in the same place.','("C001|Riya", (2000, 2))  from mapper 1\n("C001|Riya", (500, 1))   from mapper 3\n→ reducer 2'],
+  ['Reduce','The reducer adds the partial totals and works out the average order.','("C001|Riya", [(2000,2), (500,1)])\n→ total 2500 over 3 orders, average 833.33']
+];
+if($('flow')){const pick=i=>{for(const b of $('flow').children)b.setAttribute('aria-pressed',b.dataset.i==i);const m=MR[i];$('mrout').innerHTML='';
+    const h=document.createElement('h3'),c=document.createElement('code'),p=document.createElement('p');h.textContent=`Step ${i+1}: ${m[0]}`;c.textContent=m[2];p.textContent=m[1];$('mrout').append(h,c,p)};
+  MR.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.innerHTML=`<span>0${i+1}</span>`;b.append(m[0]);b.onclick=()=>pick(i);$('flow').append(b)});pick(0)}
 
 const bubble=(box,text,me)=>{const p=document.createElement('p');p.textContent=text;if(me)p.className='me';$(box).append(p);while($(box).children.length>4)$(box).firstChild.remove()};
 const b64=u=>btoa(String.fromCharCode(...u));
@@ -291,6 +354,8 @@ const EX=[
   {id:'about',tag:'About — Bangalore',title:'Raja Kumar',sub:'AI and software engineer',go:'+ Read more'},
   {id:'otu',tag:'Personal project — 2026',title:'Our Tiny Universe',sub:'Private app for couples living far apart',go:'+ View project'},
   {id:'legalease',tag:'B.E. major project — in development',title:'LegalEase',sub:'Legal AI that shows its sources',go:'+ View project'},
+  {id:'spam',tag:'7th-semester project — deep learning',title:'Spam Detection',sub:'An LSTM that flags scam messages',go:'+ View project'},
+  {id:'transactions',tag:'Big data project — MapReduce',title:'Transactions',sub:'50,000 purchases, analysed with MapReduce',go:'+ View project'},
   {id:'contact',tag:'Open to internships',title:'Get in touch',sub:'Email, LinkedIn or GitHub',go:'+ Contact'}
 ];
 let cur=0;
@@ -394,11 +459,11 @@ async function world(THREE,RoomEnvironment,EffectComposer,RenderPass,UnrealBloom
   const blob=new THREE.IcosahedronGeometry(.085,1),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=V(1,1,1),E=new THREE.Euler();
   const leaves=[];
   const bush=(x,y,z,r,count)=>{for(let i=0;i<count;i++){const p=V(x+g()*r,y+Math.abs(g())*r*.7,z+g()*r);E.set(rnd()*6,rnd()*6,rnd()*6);Q.setFromEuler(E);const s=.6+rnd()*.8;leaves.push(M.clone().compose(p,Q,S.clone().setScalar(s)))}};
-  for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.31+Math.PI/10,x=Math.sin(a)*8.4,z=Math.cos(a)*8.4;if(Math.cos(a-.43)>-.05)continue;const pl=box(2.6,.55,1.2,x,.28,z);pl.rotation.y=a;
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.31+Math.PI/10,x=Math.sin(a)*8.4,z=Math.cos(a)*8.4;if(a<3.5||a>5.3)continue;const pl=box(2.6,.55,1.2,x,.28,z);pl.rotation.y=a;
     const t=V(Math.cos(a),0,-Math.sin(a));for(let k=-1;k<=1;k++)bush(x+t.x*k*.8,.6,z+t.z*k*.8,.38,150)}
   const tree=(x,z,h)=>{const cu=new THREE.CatmullRomCurve3([V(x,.5,z),V(x+.3,h*.4,z+.1),V(x-.2,h*.7,z-.2),V(x+.25,h,z)]);const tr=new THREE.Mesh(new THREE.TubeGeometry(cu,20,.09,8),new THREE.MeshStandardMaterial({color:'#3a2e25',roughness:.9}));scene.add(tr);
     for(let k=0;k<5;k++){const p=cu.getPointAt(.55+k*.1);bush(p.x+g()*.9,p.y+.2,p.z+g()*.9,.55,190)}};
-  tree(-6.4,-5.2,4.6);tree(6.6,-5.4,5);tree(-1.5,-8.6,4);
+  tree(-6.4,-5.2,4.6);tree(-8.4,-1.1,5);tree(-1.5,-8.6,4);
   const im=new THREE.InstancedMesh(blob,leaf,leaves.length);leaves.forEach((m,i)=>im.setMatrixAt(i,m));scene.add(im);
 
   // Light
@@ -433,6 +498,21 @@ async function world(THREE,RoomEnvironment,EffectComposer,RenderPass,UnrealBloom
     else if(k<.85){const a=rnd()*6.28,h=rnd(),r=.11*(1-h*.6);p=[Math.cos(a)*r,-1.45+h*3,Math.sin(a)*r]}
     else{const a=rnd()*6.28,h=rnd(),r=1.6+h*.3;p=[Math.cos(a)*r,-1.45+Math.sin(a*5)*.12*h+.08,Math.sin(a)*r]}
     o.set(p,i*3)}return o};
+  const mail=()=>{const o=new Float32Array(N*3),W=1.45,H=.95,Dp=.14,cy=.2;for(let i=0;i<N;i++){const k=rnd(),z=(rnd()<.5?-1:1)*Dp;let p;
+    if(k<.4){const t=rnd()*4;let x,y;if(t<1){x=-W+t*2*W;y=H}else if(t<2){x=W;y=H-(t-1)*2*H}else if(t<3){x=W-(t-2)*2*W;y=-H}else{x=-W;y=-H+(t-3)*2*H}p=[x,y+cy,z]}
+    else if(k<.66){const q=rnd(),sd=rnd()<.5?-1:1;p=[sd*W*(1-q),H-q*H*1.1+cy,Dp+.01]}
+    else if(k<.9){p=[(rnd()*2-1)*W,(rnd()*2-1)*H+cy,z]}
+    else{p=[rnd()<.5?-W:W,(rnd()<.5?-H:H)+cy,(rnd()*2-1)*Dp]}
+    o.set(p,i*3)}return o};
+  const bars=()=>{const o=new Float32Array(N*3),hs=[.8,1.3,1.05,1.75,1.5,2.3,2.05,2.85],B=-1.45,w=.27,gp=.4,tot=hs.reduce((a,b)=>a+b+.4,0);
+    for(let i=0;i<N;i++){const k=rnd();let p;
+      if(k<.12)p=[(rnd()*2-1)*1.8,B,(rnd()*2-1)*.8];
+      else if(k<.22){const t=rnd()*7,j=Math.floor(t),f=t-j;p=[(j+f-3.5)*gp,B+hs[j]+(hs[j+1]-hs[j])*f+.3,0]}
+      else{let v=rnd()*tot,b=0;while(b<7&&v>hs[b]+.4){v-=hs[b]+.4;b++}const h=hs[b],cx=(b-3.5)*gp,sd=Math.floor(rnd()*5);
+        if(sd<4){let x,z;const u=(rnd()-.5)*w;if(sd===0){x=-w/2;z=u}else if(sd===1){x=w/2;z=u}else if(sd===2){z=-w/2;x=u}else{z=w/2;x=u}
+          if(rnd()<.5){if(sd<2)z=u<0?-w/2:w/2;else x=u<0?-w/2:w/2}p=[cx+x,B+rnd()*h,z]}
+        else p=[cx+(rnd()-.5)*w,B+h,(rnd()-.5)*w]}
+      o.set(p,i*3)}return o};
   const photo=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>{console.error('Portrait image did not load, showing the globe instead');res(null)};im.src='raja-portrait.png'});
   const ones=new Float32Array(N).fill(1);let faceLum=ones;
   // Halftone portrait: an even grid of dots, bigger where the photo is brighter.
@@ -451,7 +531,7 @@ async function world(THREE,RoomEnvironment,EffectComposer,RenderPass,UnrealBloom
       const odd=(r%2)*.5;o.set([((q+.5+odd*.0)/cols-.5)*Wd,(.5-(r+.5)/rows)*Ht+.35,v*.12],i*3);const rim=cover>=.45&&cover<.97?.6:0,vv=Math.max(Math.pow(v,1.15),rim*(yy>.5?1:.7));l[i]=vv<.03?0:vv*Math.min(1,cover*1.2);kind[i]=1;i++}
     for(;i<N;i++){o.set([0,.35,0],i*3);l[i]=0;kind[i]=1}
     faceLum=l;faceKind=kind;return o};
-  const shapes=[photo?face():globe(),heart(),scales(),signal()],zeros=new Float32Array(N),lums=[faceLum,ones,ones,ones],kinds=[photo?faceKind:zeros,zeros,zeros,zeros];
+  const shapes=[photo?face():globe(),heart(),scales(),mail(),bars(),signal()],zeros=new Float32Array(N),lums=[faceLum,ones,ones,ones,ones,ones],kinds=[photo?faceKind:zeros,zeros,zeros,zeros,zeros,zeros];
   base.set(shapes[0]);
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(base,3));geo.setAttribute('seed',new THREE.BufferAttribute(seed,1));const lum=Float32Array.from(lums[0]),kd=Float32Array.from(kinds[0]);geo.setAttribute('lum',new THREE.BufferAttribute(lum,1));geo.setAttribute('kind',new THREE.BufferAttribute(kd,1));
   const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
@@ -506,7 +586,7 @@ async function world(THREE,RoomEnvironment,EffectComposer,RenderPass,UnrealBloom
     if(morph<1){morph=Math.min(1,morph+dt*(still?10:.85));const k=morph<.5?4*morph**3:1-(-2*morph+2)**3/2,to=shapes[target];
       for(let i=0;i<N*3;i++)base[i]=from[i]+(to[i]-from[i])*k;const tl=lums[target],tk=kinds[target];for(let i=0;i<N;i++){lum[i]=fromL[i]+(tl[i]-fromL[i])*k;kd[i]=fromK[i]+(tk[i]-fromK[i])*k}geo.attributes.position.needsUpdate=geo.attributes.lum.needsUpdate=geo.attributes.kind.needsUpdate=true}
     pmat.uniforms.t.value=time;pmat.uniforms.stir.value=Math.sin(Math.PI*morph)*(still?0:1);
-    spinA+=dt*(still?0:.18);const want=target===0?camA+(still?0:Math.sin(time*.5)*.07):spinA+target*.4;rotY+=(want-rotY)*Math.min(1,dt*2.5);sculpt.rotation.y=mirror.rotation.y=rotY;
+    spinA+=dt*(still?0:.18);const want=target===0?camA+(still?0:Math.sin(time*.5)*.07):target===3?camA+(still?0:Math.sin(time*.6)*.45):spinA+target*.4;rotY+=(want-rotY)*Math.min(1,dt*2.5);sculpt.rotation.y=mirror.rotation.y=rotY;
     camA+=(camTo-camA)*Math.min(1,dt*1.6);lift+=((entered?0:2.5)-lift)*Math.min(1,dt*(still?60:1.1));
     const intro=entered?1:.0,r=small()?13:12.2,h=small()?2.4:1.9;
     const a=camA+(still?0:mx*.12);cam.position.set(Math.sin(a)*r,h-(still?0:my*.5)+lift,Math.cos(a)*r);cam.lookAt(0,small()?1.25:2.55,0);
