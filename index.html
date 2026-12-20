@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raja Kumar, AI and software engineer</title>
+<meta name="description" content="Portfolio of Raja Kumar, a final-year AI and ML engineering student in Bangalore. Encrypted mobile apps and legal AI.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050608'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23cfe0ff' stroke-width='2' stroke-dasharray='2 2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050608;--ink:#e8ecf2;--dim:#7d8592;--line:#e8ecf240;--glow:#cfe0ff;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--wide:var(--sans)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,ol{margin:0}
+h2,h3{font-family:var(--sans);font-weight:400;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--glow);outline-offset:4px}
+.m{font:400 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.d{color:var(--dim)}
+
+#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;background:radial-gradient(ellipse at 50% 55%,#141a24,#050608 70%)}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#000a 100%)}
+
+/* HUD */
+.hud{position:fixed;inset:0;pointer-events:none;z-index:2;padding:22px max(2vw,18px)}
+.hud a,.hud button{pointer-events:auto;text-decoration:none}
+.tl{position:absolute;left:max(2vw,18px);top:22px;display:flex;gap:clamp(24px,4vw,64px)}
+.tl b{font-weight:500;color:var(--ink)}
+.menu{display:grid;gap:2px}.menu a{display:inline-flex;min-height:24px;align-items:center}.menu a:hover,.menu a[aria-current=true]{color:var(--ink)}
+.menu a[aria-current=true]::before{content:"→ "}
+.tc{position:absolute;left:50%;top:16px;translate:-50% 0;white-space:nowrap;display:flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid #cfe0ff55;border-radius:999px;background:#0a0f18cc;backdrop-filter:blur(8px);font:500 12.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);box-shadow:0 0 24px #cfe0ff22,inset 0 0 12px #cfe0ff10}.tc:not(.tw){border:0;background:none;box-shadow:none;backdrop-filter:none;padding:4px 0;opacity:.7;text-shadow:0 1px 8px #000c}.tc.tw{position:static;translate:none;display:inline-flex;margin-top:22px;white-space:normal;line-height:1.3}.tc b{color:#cfe0ff;font-weight:400}.tc i{width:8px;height:8px;border-radius:50%;background:#5ef0a0;box-shadow:0 0 0 0 #5ef0a080;animation:ping 2s infinite}@keyframes ping{70%{box-shadow:0 0 0 8px #5ef0a000}100%{box-shadow:0 0 0 0 #5ef0a000}}
+.tr{position:absolute;right:max(2vw,18px);top:18px}
+.box{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid var(--line);background:#05060899;backdrop-filter:blur(6px);transition:background .2s,color .2s}
+.box:hover{background:var(--ink);color:var(--bg)}
+.idx{position:absolute;left:max(2vw,18px);top:50%;translate:0 -50%;display:flex;gap:16px;align-items:stretch}
+.bar{width:1px;background:var(--line);position:relative}.bar i{position:absolute;left:-1px;width:3px;background:var(--ink);transition:top .7s cubic-bezier(.7,0,.2,1),height .7s}
+.idx ol{list-style:none;padding:0;display:grid;gap:4px}
+.idx button{display:flex;gap:10px;min-height:28px;align-items:center;color:var(--dim);transition:color .3s}
+.idx button:hover,.idx button[aria-current=true]{color:var(--ink)}
+.bl,.bc,.br{position:absolute;bottom:20px}.bl{left:max(2vw,18px)}.bc{left:50%;padding:4px 10px;background:#05060899;backdrop-filter:blur(6px);translate:-50% 0;display:flex;gap:18px;align-items:center;white-space:nowrap}.br{right:max(2vw,18px);text-align:right}
+.arrow{width:36px;height:36px;justify-content:center;padding:0}
+
+/* Label with a leader line to the sculpture */
+#lead{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+#lead path{fill:none;stroke:var(--ink);stroke-width:1;opacity:.7}#lead circle{fill:var(--ink)}
+.label{position:fixed;left:0;top:0;z-index:3;pointer-events:auto;min-width:220px;transition:opacity .4s}
+.label .tag{display:inline-block;padding:3px 7px;border:1px solid var(--line);margin-bottom:8px}
+.label h1{font:400 clamp(26px,2.8vw,44px)/1.02 var(--mono);letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 0 24px #cfe0ff55}
+.label p{margin-top:6px}
+.label a{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;text-decoration:none;border-bottom:1px solid var(--line)}
+.label a:hover{border-color:var(--ink)}
+.label.swap{opacity:0}
+body.intro .label,body.intro #lead{opacity:0;pointer-events:none}
+#lead{transition:opacity .8s}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;text-shadow:none;pointer-events:none;mix-blend-mode:screen}
+.glitch::before{color:#ff3d7f;animation:g1 .32s steps(2,end) infinite}
+.glitch::after{color:#38e8ff;animation:g2 .27s steps(2,end) infinite}
+.glitch.hard{animation:jit .18s steps(2,end) infinite}
+@keyframes g1{0%{clip-path:inset(8% 0 62% 0);transform:translate(-5px,-1px)}35%{clip-path:inset(58% 0 14% 0);transform:translate(4px,1px)}70%{clip-path:inset(30% 0 44% 0);transform:translate(-3px,0)}100%{clip-path:inset(76% 0 4% 0);transform:translate(5px,-1px)}}
+@keyframes g2{0%{clip-path:inset(64% 0 10% 0);transform:translate(5px,1px)}35%{clip-path:inset(12% 0 70% 0);transform:translate(-4px,-1px)}70%{clip-path:inset(42% 0 34% 0);transform:translate(3px,1px)}100%{clip-path:inset(2% 0 82% 0);transform:translate(-5px,0)}}
+@keyframes jit{0%{transform:translate(0) skewX(0)}50%{transform:translate(-2px,1px) skewX(-6deg)}100%{transform:translate(2px,-1px) skewX(4deg)}}
+.label.boot .tag{animation:bootin .5s .05s both}.label.boot p{animation:bootin .6s 1s both}.label.boot a{animation:bootin .6s 1.25s both}
+@keyframes bootin{from{opacity:0;transform:translateX(-10px)}}
+
+/* Hold to enter */
+#gate{position:fixed;inset:0;z-index:9;background:#050608 radial-gradient(#ffffff16 1px,transparent 1.4px) 0 0/22px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(36px,6vh,64px);padding:24px;text-align:center;transition:opacity 1.2s,visibility 0s 1.2s;user-select:none;-webkit-user-select:none;touch-action:none}
+#gate.gone{opacity:0;visibility:hidden}
+#hold{position:relative;width:132px;height:132px;display:grid;place-items:center;border-radius:50%;text-align:center}
+#hold svg{position:absolute;inset:0;rotate:-90deg}#hold circle{fill:none;stroke-width:1}
+#hold .rest{stroke:var(--line)}#hold .run{stroke:var(--ink);stroke-dasharray:408;stroke-dashoffset:408}
+.gate-t{position:absolute;bottom:32px;left:0;right:0;text-align:center}
+#gate::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 20%,#050608 72%);pointer-events:none}
+.wel{display:flex;align-items:center;justify-content:center;gap:18px;margin:0}.wel::before,.wel::after{content:"";width:clamp(40px,8vw,110px);height:1px;background:linear-gradient(90deg,transparent,#cfe0ff)}.wel::after{transform:scaleX(-1)}.wel span{font:600 clamp(18px,2.2vw,28px)/1 var(--mono);letter-spacing:.55em;margin-right:-.55em;text-transform:uppercase;background:linear-gradient(100deg,#b9c6d8 20%,#ffffff 45%,#9fc0ff 55%,#b9c6d8 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #cfe0ff66);animation:shine 3.2s ease-in-out infinite}@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}.welcome{position:relative;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.hi{font:400 clamp(38px,6.4vw,92px)/1 var(--sans);letter-spacing:-.045em;margin:18px 0 20px;text-shadow:0 0 40px #cfe0ff33}
+.intro{max-width:28em;margin:0 auto 20px;color:#c9d0da;font-size:clamp(17px,1.6vw,21px);line-height:1.5;text-wrap:balance}
+#hold{animation:rise 1.4s .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+
+/* Project pages: scene stays alive, blurred, behind */
+dialog{width:100%;height:100dvh;max-width:none;max-height:none;border:0;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain;background:#05060bcc;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);color:var(--t)}
+dialog[open]{animation:fade .6s ease}
+@keyframes fade{from{opacity:0}}
+dialog::backdrop{background:transparent}
+dialog{--p:#05060b;--t:#e8ecf2}
+.x{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-start;padding:18px max(2vw,18px);margin-bottom:-72px;pointer-events:none}
+.x a{pointer-events:auto;font:400 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);background:#05060b99;padding:0 14px;min-height:38px;display:inline-flex;align-items:center}
+.x a::before{content:"← "}.x a:hover{background:var(--ink);color:var(--bg)}
+.in{max-width:1240px;margin:auto;padding:clamp(100px,14vh,150px) max(4vw,18px) 90px}
+h2{font:400 clamp(30px,4.6vw,66px)/1.05 var(--sans);letter-spacing:-.035em}
+h3{font-size:clamp(16px,1.4vw,19px);line-height:1.35;margin-bottom:10px;font-weight:500}
+.lead{font-size:clamp(18px,1.8vw,24px);line-height:1.45;max-width:32em;margin-top:22px;color:#c9d0da;text-wrap:pretty}
+.kind{font:400 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+.kind::before{content:"+ "}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 4vw;margin-top:clamp(44px,6vw,80px);border-top:1px solid var(--line);padding-top:34px}
+.facts p{color:#b4bcc7}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 48px;margin-top:clamp(40px,5vw,66px);font:400 12px/1.6 var(--mono);color:var(--dim)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--ink);color:var(--bg);text-decoration:none;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink)}
+.btn.line,.btn:hover{background:none;color:var(--ink)}.btn.line:hover{background:var(--ink);color:var(--bg)}
+.note{font-size:13px;margin-top:16px;color:var(--dim)}
+
+.relay{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) minmax(0,290px);gap:clamp(18px,3.2vw,50px);align-items:center;margin-top:clamp(40px,5vw,70px)}
+.phone{border-radius:42px;padding:10px;background:#000;box-shadow:0 0 0 1px #ffffff30,0 30px 80px #000}
+.scr{background:#151a24;border-radius:33px;min-height:420px;padding:18px 13px 13px;display:flex;flex-direction:column;gap:10px}
+.who{display:flex;flex-direction:column;align-items:center;font-weight:500;line-height:1.35}
+.who small{font-weight:400;font-size:13px;color:var(--dim)}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-size:15px;line-height:1.4}
+.msgs p{padding:9px 14px;border-radius:19px;max-width:88%;width:fit-content;overflow-wrap:anywhere;background:#262e3c}
+.msgs p.me{align-self:flex-end;background:#dfe9ff;color:#0a0e16}
+.scr form{display:flex;gap:8px}
+.scr input{flex:1;width:100%;height:46px;border:0;border-radius:99px;background:#262e3c;color:#fff;font:16px var(--sans);padding:0 16px}
+.scr input::placeholder{color:var(--dim)}
+.scr button{width:46px;height:46px;flex:none;border-radius:50%;background:#dfe9ff;color:#0a0e16;display:grid;place-items:center}
+.cipher{font:400 clamp(15px,1.5vw,20px)/1.55 var(--mono);color:#9fc0ff;overflow-wrap:anywhere;min-height:7.5em;border-block:1px solid var(--line);padding:16px 0;text-shadow:0 0 18px #6f9cff66}
+
+.desk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(40px,5vw,70px)}
+.paper{background:#f4f5f7;color:#0a0a0b;padding:clamp(20px,3vw,42px);box-shadow:0 30px 80px #000}
+.paper button{display:block;width:calc(100% + 24px);text-align:left;padding:12px;margin:0 -12px 6px}
+.paper button:hover{background:#e6eaf3}.paper button[aria-pressed=true]{background:#d9e1f2}
+mark{background:#ffc9b5;color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 0}.ok mark{background:none}
+.read p{font-size:18px;color:#c9d0da}.read h3{font-size:clamp(22px,2.4vw,32px)}
+
+dl{margin-top:44px}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 30px;padding:20px 0;border-top:1px solid var(--line)}
+dl div:last-child{border-bottom:1px solid var(--line)}
+dt{font:400 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}dd{font-size:clamp(18px,1.7vw,23px);line-height:1.4}
+.mail{display:inline-block;font-size:clamp(20px,4.4vw,58px);letter-spacing:-.03em;margin:34px 0;text-underline-offset:.16em;text-decoration-thickness:1px;text-shadow:0 0 30px #cfe0ff44}
+
+@media(max-width:860px){
+ .facts,.desk{grid-template-columns:minmax(0,1fr)}
+ .relay{grid-template-columns:minmax(0,340px);justify-content:center}.scr{min-height:290px}.cipher{min-height:6em}
+ dl div{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .bl{display:none}.tc{top:66px;font-size:10px;letter-spacing:.06em;padding:7px 12px;gap:8px}.tc.tw{white-space:nowrap;font-size:9.5px;letter-spacing:.04em;padding:8px 12px}
+ .menu{display:none}
+ .idx{top:auto;bottom:70px;translate:none;left:max(2vw,18px)}
+ .idx ol{grid-auto-flow:column;gap:14px}.bar{display:none}.idx button span:last-child{display:none}
+ .bc{bottom:20px;left:max(2vw,18px);translate:none}.hint{display:none}
+ .label{min-width:0;max-width:calc(100vw - 36px)}
+}
+.flat #scene{background:radial-gradient(ellipse at 50% 45%,#1d2533,#050608 70%)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="vig"></div>
+<svg id="lead" aria-hidden="true"><path d=""/><circle r="3"/></svg>
+
+<div id="gate">
+  <div class="welcome">
+    <p class="wel"><span>Welcome</span></p>
+    <h2 class="hi">Hi, I’m Raja Kumar.</h2>
+    <p class="intro">An AI and software engineer from Bangalore. I build private, encrypted apps and legal AI that shows its sources.</p>
+    <p class="tc tw"><i aria-hidden="true"></i>Final-year AI &amp; ML student <b>·</b> Open to internships</p>
+  </div>
+  <button id="hold" class="m" type="button" aria-label="Hold to enter. Pressing Enter also works."><svg viewBox="0 0 132 132"><circle class="rest" cx="66" cy="66" r="65"/><circle class="run" cx="66" cy="66" r="65"/></svg><span id="holdt">Hold<br>to enter</span></button>
+  <p class="gate-t m d" id="load">Loading the courtyard</p>
+</div>
+
+<div class="hud m d">
+  <div class="tl"><div><b>Raja Kumar</b><br>AI + software eng.</div>
+    <nav class="menu" aria-label="Main"><span>( Menu )</span><a href="#otu">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div>
+  <p class="tc"><i aria-hidden="true"></i>Final-year AI &amp; ML student <b>·</b> Open to internships</p>
+  <div class="tr"><a class="box" href="#contact">Get in touch +</a></div>
+  <div class="idx"><div class="bar"><i id="bar"></i></div><ol id="list"></ol></div>
+  <p class="bl" aria-hidden="true">12.97°N&nbsp;&nbsp;77.59°E<br><span id="pos">Exhibit 01</span></p>
+  <div class="bc"><button class="box arrow" id="prev" type="button" aria-label="Previous">‹</button><span id="count">01 / 04</span><button class="box arrow" id="next" type="button" aria-label="Next">›</button><span class="hint" aria-hidden="true">&nbsp;Scroll · drag · arrows</span></div>
+  <p class="br"><span id="clock"></span><br>Bangalore</p>
+</div>
+
+<div class="label m" id="label" aria-live="polite"><span class="tag d" id="ltag"></span><h1 id="ltitle"></h1><p class="d" id="lsub"></p><a id="lgo" href="#otu">+ View project</a></div>
+
+<dialog id="otu" aria-labelledby="t1"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
+  <p class="kind">Personal project, Android and iOS</p><h2 id="t1">Our Tiny Universe</h2>
+  <p class="lead">A private app for couples living far apart. They chat, draw and play together, and the server in between can’t read a word.</p>
+  <div class="relay">
+    <div class="phone"><div class="scr"><div class="who">Your phone<small>try sending something</small></div><div class="msgs" id="mine" aria-live="polite"></div>
+      <form id="send"><input id="text" maxlength="90" autocomplete="off" placeholder="Message" aria-label="Message to encrypt"><button aria-label="Send"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6"/></svg></button></form></div></div>
+    <div><h3>What the server sees</h3><p class="cipher" id="cipher"></p><p class="note">This demo really encrypts your text, inside this page, with AES-GCM. The app itself uses X25519 and XSalsa20-Poly1305, with each phone’s secret key held in its keychain.</p></div>
+    <div class="phone"><div class="scr"><div class="who">Their phone<small>unlocked with the shared key</small></div><div class="msgs" id="theirs" aria-live="polite"></div></div></div>
+  </div>
+  <div class="facts">
+    <div><h3>25 games, always in step</h3><p>Chess, ludo, warships and more, played live over WebSockets. Moves are numbered, and both phones re-sync after a dropped connection.</p></div>
+    <div><h3>Released in ten days</h3><p>First commit on 5 December 2026, version 1.0.0 for Android on 15 December, with a security and privacy audit before launch.</p></div>
+    <div><h3>Privacy down to the database</h3><p>Row-level security on every table, notifications that never contain message text, and account deletion that removes everything.</p></div>
+  </div>
+  <div class="foot"><p>React Native, Expo, TypeScript, Supabase, Postgres, Realtime, Edge Functions, Spotify SDK</p><div class="acts"><a class="btn" href="https://rajakumar45.github.io/otu-site/">Visit the app site</a><a class="btn line" href="https://github.com/Rajakumar45/otu-site/releases">Android release</a></div></div>
+</div></dialog>
+
+<dialog id="legalease" aria-labelledby="t2"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
+  <p class="kind">B.E. major project, team of four, in development</p><h2 id="t2">LegalEase</h2>
+  <p class="lead">Legal help that shows its sources. Ask a question or upload a contract, and the right AI agent picks it up.</p>
+  <div class="desk"><div class="paper"><h3>Service agreement</h3><div id="clauses"></div></div><div class="read" id="read" aria-live="polite"></div></div>
+  <p class="note" style="margin-top:34px">An illustration of the document audit, using a sample contract and hand-written results. Select a clause.</p>
+  <div class="facts">
+    <div><h3>One orchestrator, four agents</h3><p>It works out what the user wants, then routes to statute Q&amp;A, document risk audit, section explanation or a lawyer.</p></div>
+    <div><h3>Answers tied to the law</h3><p>Documents are extracted, with OCR as a fallback, then chunked and embedded. Replies draw on retrieved legal text and cite the section.</p></div>
+    <div><h3>Personal details stay out</h3><p>The design scrubs identifying information before any outside model is called, and supports anonymous sessions.</p></div>
+  </div>
+  <div class="foot"><p>Next.js, Tailwind CSS, Django REST, LangChain, FAISS, ChromaDB, InLegalBERT, PostgreSQL</p></div>
+</div></dialog>
+
+<dialog id="about" aria-labelledby="t3"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
+  <h2 id="t3">Curious about the whole stack</h2>
+  <p class="lead">I’m studying computer science with AI and ML at AMC Engineering College in Bangalore, graduating in 2027. I like problems where the model, the interface and the security all have to hold up together.</p>
+  <p class="lead" style="margin-top:22px">I build things end to end and ship them. My couples app went from first commit to an Android release in ten days, and my team’s legal assistant makes every AI answer show the law it came from.</p>
+  <div class="facts">
+    <div><h3>What I build</h3><p>AI systems that cite their sources: retrieval pipelines, document parsing with OCR, and clause classifiers that flag risky contract terms in plain language.</p></div>
+    <div><h3>Where I go deep</h3><p>Privacy and security. End-to-end encrypted chat, row-level security on every table, notifications without message text, and personal data stripped out before it reaches an outside AI model.</p></div>
+    <div><h3>How I work</h3><p>From the database to the app store: React Native and Expo, Next.js, Django and Supabase. I write my own native modules when a library falls short, and audit privacy, accessibility and licences before launch.</p></div>
+    <div><h3>What I’ve shipped</h3><p>Our Tiny Universe, on Android and iOS: encrypted chat, 25 real-time two-player games, shared Spotify listening, and a doodle board.</p></div>
+    <div><h3>What I’m building now</h3><p>LegalEase, with a team of four. An orchestrator reads each question and sends it to the right agent: law Q&amp;A, a contract audit, a plain explanation of a section, or a real lawyer.</p></div>
+    <div><h3>What I’m looking for</h3><p>An AI or software engineering internship, with a team shipping real products. I’m based in Bangalore, open to remote work, and speak English, Hindi and Kannada.</p></div>
+  </div>
+  <div class="acts" style="margin-top:48px"><a class="btn" href="#skills">See my skills</a><a class="btn line" href="https://www.linkedin.com/in/raja-kumar-922a7128b" target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href="https://github.com/Rajakumar45">GitHub</a></div>
+</div></dialog>
+
+<dialog id="skills" aria-labelledby="t4"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
+  <h2 id="t4">Skills</h2>
+  <dl>
+    <div><dt>Languages</dt><dd>Python, C++, TypeScript, JavaScript</dd></div>
+    <div><dt>AI and ML</dt><dd>Retrieval-augmented generation, NLP, LangChain, InLegalBERT, FAISS, ChromaDB</dd></div>
+    <div><dt>Web and mobile</dt><dd>React, Next.js, Tailwind CSS, React Native with Expo</dd></div>
+    <div><dt>Backend</dt><dd>Django, Django REST Framework, Supabase, PostgreSQL</dd></div>
+    <div><dt>Certificates</dt><dd>Ethical Hacking (HackerX), Embedded Systems (Simplilearn), Claude Certification (Anthropic)</dd></div>
+    <div><dt>I speak</dt><dd>English, Hindi, Kannada</dd></div>
+  </dl>
+</div></dialog>
+
+<dialog id="contact" aria-labelledby="t5"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
+  <h2 id="t5">Have a team I should join?</h2>
+  <a class="mail" href="mailto:rajakumar524P@gmail.com">rajakumar524P@gmail.com</a>
+  <div class="acts"><a class="btn" href="mailto:rajakumar524P@gmail.com?subject=Internship">Email me</a><a class="btn line" href="https://www.linkedin.com/in/raja-kumar-922a7128b" target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href="https://github.com/Rajakumar45">GitHub</a></div>
+</div></dialog>
+
+<script>
+// Panels, demos and clock. None of this needs the 3D scene.
+const $=id=>document.getElementById(id);
+const panels=[...document.querySelectorAll('dialog')];
+function route(){
+  const want=location.hash.slice(1);
+  for(const d of panels)if(d.open&&d.id!==want)d.close();
+  const d=panels.find(d=>d.id===want);
+  if(d&&!d.open){d.showModal();d.scrollTop=0}
+}
+for(const d of panels)d.addEventListener('cancel',e=>{e.preventDefault();location.hash=''});
+addEventListener('hashchange',route);route();
+
+
+const bubble=(box,text,me)=>{const p=document.createElement('p');p.textContent=text;if(me)p.className='me';$(box).append(p);while($(box).children.length>4)$(box).firstChild.remove()};
+const b64=u=>btoa(String.fromCharCode(...u));
+let key;
+async function send(text){
+  bubble('mine',text,true);
+  try{
+    key??=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const sealed=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(text)));
+    $('cipher').textContent=b64(iv)+b64(sealed);
+    bubble('theirs',new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,sealed)));
+  }catch(e){
+    console.error('Encryption demo failed',e);
+    $('cipher').textContent='This browser blocked encryption on this page, so nothing was sent. Open the site over https to try it.';
+  }
+}
+$('send').addEventListener('submit',e=>{e.preventDefault();const t=$('text').value.trim();if(t){$('text').value='';send(t)}});
+(async()=>{for(const m of ['Landed safely','Chess tonight? Your move first','Goodnight from Bangalore'])await send(m)})();
+
+const clauses=[
+  ['The Provider may end this agreement at any time, without notice.','High risk: termination','The other side can walk away overnight, and you get no time to find a replacement. Ask for the same notice period on both sides.'],
+  ['The Client’s liability under this agreement is unlimited.','High risk: liability','One mistake could cost more than the whole contract is worth. A cap, often tied to the fees paid, is the usual fix.'],
+  ['Invoices are payable within 30 days of receipt.','Low risk: payment','A common payment window with a clear start date. Nothing here needs attention.']
+];
+$('clauses').innerHTML=clauses.map((c,i)=>`<button type="button" class="${i==2?'ok':''}" data-i="${i}"><mark>${i+1}. ${c[0]}</mark></button>`).join('');
+const pick=i=>{for(const b of $('clauses').children)b.setAttribute('aria-pressed',b.dataset.i==i);$('read').innerHTML=`<h3>${clauses[i][1]}</h3><p>${clauses[i][2]}</p>`};
+$('clauses').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.i)});pick(0);
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// The courtyard. Every exhibit is one particle sculpture that changes shape.
+const $=id=>document.getElementById(id);
+const EX=[
+  {id:'about',tag:'About — Bangalore',title:'Raja Kumar',sub:'AI and software engineer',go:'+ Read more'},
+  {id:'otu',tag:'Personal project — 2026',title:'Our Tiny Universe',sub:'Private app for couples living far apart',go:'+ View project'},
+  {id:'legalease',tag:'B.E. major project — in development',title:'LegalEase',sub:'Legal AI that shows its sources',go:'+ View project'},
+  {id:'contact',tag:'Open to internships',title:'Get in touch',sub:'Email, LinkedIn or GitHub',go:'+ Contact'}
+];
+let cur=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,small=()=>innerWidth<760;
+
+// HUD
+$('list').innerHTML=EX.map((e,i)=>`<li><button type="button" data-i="${i}"><span>0${i+1}</span><span>${e.title}</span></button></li>`).join('');
+const tick=()=>$('clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date());
+tick();setInterval(tick,1000);
+let onGo=()=>{};
+// Names and titles arrive through a glitch: scrambled characters settle into the real text
+const T=$('ltitle');let gRun=0,holdName=false,wantIntro=false;
+function glitch(el,text,dur,hard){el.dataset.text=text;if(still||!dur){gRun++;el.textContent=text;el.classList.remove('glitch','hard');return}
+  const id=++gRun,ch='!<>-_/[]{}=+*^?#%01XZ',st=performance.now(),at=[...text].map((c,i)=>i/text.length*.6*dur+Math.random()*.4*dur);
+  el.classList.add('glitch');if(hard)el.classList.add('hard');
+  (function f(now){if(id!==gRun)return;const e=now-st;let o='';for(let i=0;i<text.length;i++){const c=text[i];o+=c===' '||e>=at[i]?c:ch[Math.random()*ch.length|0]}
+    el.textContent=o;el.dataset.text=o;if(e<dur)requestAnimationFrame(f);else{el.textContent=text;el.dataset.text=text;el.classList.remove('hard');setTimeout(()=>{if(id===gRun)el.classList.remove('glitch')},220)}})(st)}
+function reveal(){if(!holdName)return;holdName=false;const L=$('label');document.body.classList.remove('intro');L.classList.add('boot');glitch(T,EX[cur].title,1500,true);setTimeout(()=>L.classList.remove('boot'),2200)}
+setInterval(()=>{if(entered&&!holdName&&!still&&!open()&&!T.classList.contains('glitch')){T.classList.add('glitch','hard');setTimeout(()=>{if(!T.classList.contains('glitch'))return;T.classList.remove('glitch','hard')},260)}},6000);
+function show(i,instant){
+  cur=(i+EX.length)%EX.length;const e=EX[cur],L=$('label');
+  if(!instant&&holdName){holdName=false;document.body.classList.remove('intro')}
+  const put=()=>{$('ltag').textContent=e.tag;glitch(T,e.title,instant?0:700);$('lsub').textContent=e.sub;$('lgo').textContent=e.go;$('lgo').href='#'+e.id;L.classList.remove('swap')};
+  if(instant)put();else{L.classList.add('swap');setTimeout(put,380)}
+  $('count').textContent=`0${cur+1} / 0${EX.length}`;$('pos').textContent=`Exhibit 0${cur+1}`;
+  for(const b of $('list').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.i==cur);
+  const bs=$('list').querySelectorAll('button')[cur];$('bar').style.top=bs.offsetTop+'px';$('bar').style.height=bs.offsetHeight+'px';
+  onGo(cur);
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+const open=()=>!!document.querySelector('dialog[open]');
+addEventListener('keydown',e=>{if(open()||!entered)return;if(e.key==='ArrowRight'||e.key==='ArrowDown')show(cur+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')show(cur-1)});
+let wheelAt=0,acc=0;
+addEventListener('wheel',e=>{if(open()||!entered)return;acc+=e.deltaY+e.deltaX;const now=performance.now();if(Math.abs(acc)>60&&now-wheelAt>900){show(cur+Math.sign(acc));wheelAt=now;acc=0}},{passive:true});
+let tx=null;
+addEventListener('pointerdown',e=>{if(e.target.id==='scene')tx=e.clientX});
+addEventListener('pointerup',e=>{if(tx!==null&&Math.abs(e.clientX-tx)>50&&!open())show(cur+(e.clientX<tx?1:-1));tx=null});
+
+// Hold to enter
+let entered=false,holding=false,held=0,ready=false;
+const gate=$('gate'),run=document.querySelector('#hold .run');
+const enter=()=>{if(entered)return;entered=true;gate.classList.add('gone');if(cur===0&&!location.hash&&!still){holdName=wantIntro=true;document.body.classList.add('intro')}show(cur,true);if(location.hash)dispatchEvent(new HashChangeEvent('hashchange'))};
+const press=v=>{holding=v};
+$('hold').addEventListener('pointerdown',e=>{e.preventDefault();press(true)});
+addEventListener('pointerup',()=>press(false));addEventListener('pointercancel',()=>press(false));
+addEventListener('keydown',e=>{if(entered)return;if(e.key==='Enter'){e.preventDefault();enter()}if(e.key===' '){e.preventDefault();press(true)}});
+addEventListener('keyup',e=>{if(e.key===' ')press(false)});
+let last=performance.now();
+(function hold(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(entered)return;held=Math.max(0,Math.min(1,held+(holding?dt/1.1:-dt*1.8)));run.style.strokeDashoffset=408*(1-held);if(held>=1)enter();requestAnimationFrame(hold)})(last);
+if(location.hash.length>1){/* someone linked straight to a page */enter()}
+
+try{
+  const [THREE,{RoomEnvironment},{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=await Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js'),import('three/addons/postprocessing/EffectComposer.js'),import('three/addons/postprocessing/RenderPass.js'),import('three/addons/postprocessing/UnrealBloomPass.js'),import('three/addons/postprocessing/OutputPass.js')]);
+  await world(THREE,RoomEnvironment,EffectComposer,RenderPass,UnrealBloomPass,OutputPass);
+}catch(err){
+  console.error('3D scene unavailable, showing the plain page',err);document.body.classList.add('flat');wantIntro=false;reveal();
+  $('load').textContent='Ready';onGo=()=>{};place=null;
+}
+var place;
+function placeFlat(){const L=$('label');if(!L)return;const w=innerWidth,h=innerHeight;L.style.transform=`translate(${small()?18:w*.56}px,${small()?h*.42:h*.36}px)`;$('lead').querySelector('path').setAttribute('d','');$('lead').querySelector('circle').setAttribute('r',0)}
+if(document.body.classList.contains('flat')){placeFlat();addEventListener('resize',placeFlat)}
+$('load').textContent=entered?'':'Ready — hold the circle, or press Enter';
+
+async function world(THREE,RoomEnvironment,EffectComposer,RenderPass,UnrealBloomPass,OutputPass){
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  let n=7;const rnd=()=>(n=n*16807%2147483647)/2147483647,g=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
+  const canvas=$('scene'),gl=new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance'});
+  gl.setPixelRatio(Math.min(devicePixelRatio,small()?1.5:1.75));gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.05;
+  const scene=new THREE.Scene();scene.background=new THREE.Color('#05070a');scene.fog=new THREE.FogExp2('#080b11',.05);
+  const pm=new THREE.PMREMGenerator(gl);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.12;pm.dispose();
+  const cam=new THREE.PerspectiveCamera(50,1,.1,80);
+
+  // Materials
+  const tex=(w,h,draw,rep=[1,1])=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep);t.colorSpace=THREE.SRGBColorSpace;return t};
+  const concreteMap=tex(256,256,(c,w,h)=>{c.fillStyle='#6d6a66';c.fillRect(0,0,w,h);const d=c.getImageData(0,0,w,h);for(let i=0;i<d.data.length;i+=4){const v=(Math.random()-.5)*38+Math.sin(i*.0007)*6;d.data[i]+=v;d.data[i+1]+=v;d.data[i+2]+=v}c.putImageData(d,0,0);c.strokeStyle='#0000001a';for(let y=0;y<h;y+=64){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}});
+  const concrete=new THREE.MeshStandardMaterial({color:'#8a8580',map:concreteMap,roughness:.92});
+  const floorMap=tex(256,256,(c,w,h)=>{c.fillStyle='#2a2a2c';c.fillRect(0,0,w,h);c.strokeStyle='#121214';c.lineWidth=3;for(let i=0;i<=w;i+=128){c.beginPath();c.moveTo(i,0);c.lineTo(i,h);c.stroke();c.beginPath();c.moveTo(0,i);c.lineTo(w,i);c.stroke()}},[14,14]);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({map:floorMap,color:'#5d5d62',roughness:.32,metalness:.35}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+  const leaf=new THREE.MeshStandardMaterial({color:'#4f7a2e',roughness:.7,emissive:'#1d3a0c',emissiveIntensity:.35});
+  const warm=new THREE.MeshBasicMaterial({color:'#ffcf96'});
+  const box=(w,h,d,x,y,z,m=concrete)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o);return o};
+
+  // Pool and stepped plinth in the middle
+  box(6.4,.18,6.4,0,.09,0);box(5.6,.3,5.6,0,.15,0);
+  const pool=new THREE.Mesh(new THREE.PlaneGeometry(5,5),new THREE.MeshStandardMaterial({color:'#05070a',roughness:.18,metalness:.6,transparent:true,opacity:.9}));pool.rotation.x=-Math.PI/2;pool.position.y=.31;scene.add(pool);
+
+  // Courtyard: pillars, upper floors with lit slats, canopy
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.31,x=Math.sin(a)*10.5,z=Math.cos(a)*10.5;
+    const p=box(1.1,10,1.1,x,5,z);p.rotation.y=a;
+    box(.5,.05,.06,x*.95,.35,z*.95,warm).rotation.y=a;
+    const sl=box(5.2,.09,.4,Math.sin(a+.31)*12.2,7.9,Math.cos(a+.31)*12.2,warm);sl.rotation.y=a+.31;sl.material=new THREE.MeshBasicMaterial({color:'#ffb873'});
+    box(6.4,.5,2.4,Math.sin(a+.31)*12.6,7.6,Math.cos(a+.31)*12.6).rotation.y=a+.31;
+    box(6.6,4.5,.6,Math.sin(a+.31)*14,6.2,Math.cos(a+.31)*14).rotation.y=a+.31;
+  }
+  box(5.6,.7,5.6,0,7.4,0);
+  const drops=[];for(let x=0;x<28;x++)for(let z=0;z<28;z++)drops.push((x-13.5)*.18,7.02,(z-13.5)*.18);
+  const grid=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(drops,3)),new THREE.PointsMaterial({color:'#e9f2ff',size:.05,transparent:true,opacity:.9}));scene.add(grid);
+
+  // Planters with bushes, and two small trees
+  const blob=new THREE.IcosahedronGeometry(.085,1),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=V(1,1,1),E=new THREE.Euler();
+  const leaves=[];
+  const bush=(x,y,z,r,count)=>{for(let i=0;i<count;i++){const p=V(x+g()*r,y+Math.abs(g())*r*.7,z+g()*r);E.set(rnd()*6,rnd()*6,rnd()*6);Q.setFromEuler(E);const s=.6+rnd()*.8;leaves.push(M.clone().compose(p,Q,S.clone().setScalar(s)))}};
+  for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.31+Math.PI/10,x=Math.sin(a)*8.4,z=Math.cos(a)*8.4;if(Math.cos(a-.43)>-.05)continue;const pl=box(2.6,.55,1.2,x,.28,z);pl.rotation.y=a;
+    const t=V(Math.cos(a),0,-Math.sin(a));for(let k=-1;k<=1;k++)bush(x+t.x*k*.8,.6,z+t.z*k*.8,.38,150)}
+  const tree=(x,z,h)=>{const cu=new THREE.CatmullRomCurve3([V(x,.5,z),V(x+.3,h*.4,z+.1),V(x-.2,h*.7,z-.2),V(x+.25,h,z)]);const tr=new THREE.Mesh(new THREE.TubeGeometry(cu,20,.09,8),new THREE.MeshStandardMaterial({color:'#3a2e25',roughness:.9}));scene.add(tr);
+    for(let k=0;k<5;k++){const p=cu.getPointAt(.55+k*.1);bush(p.x+g()*.9,p.y+.2,p.z+g()*.9,.55,190)}};
+  tree(-6.4,-5.2,4.6);tree(6.6,-5.4,5);tree(-1.5,-8.6,4);
+  const im=new THREE.InstancedMesh(blob,leaf,leaves.length);leaves.forEach((m,i)=>im.setMatrixAt(i,m));scene.add(im);
+
+  // Light
+  scene.add(new THREE.HemisphereLight('#7f97c4','#1a1410',.5));
+  const spot=new THREE.SpotLight('#dfeaff',26,14,.45,.7,1.6);spot.position.set(0,7,0);spot.target.position.set(0,0,0);scene.add(spot,spot.target);
+  const core=new THREE.PointLight('#a9c6ff',10,9,1.6);core.position.set(0,2.4,0);scene.add(core);
+  [[1,1],[-1,1],[1,-1],[-1,-1]].forEach(([a,b])=>{const l=new THREE.PointLight('#ffb36b',6,7,1.8);l.position.set(a*7.5,.8,b*7.5);scene.add(l)});
+
+  // Mist
+  const puff=tex(128,128,(c,w,h)=>{const r=c.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'#ffffffaa');r.addColorStop(1,'#ffffff00');c.fillStyle=r;c.fillRect(0,0,w,h)});
+  const mists=[];for(let i=0;i<16;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:puff,color:'#9fb3d6',transparent:true,opacity:.07,depthWrite:false}));const a=rnd()*6.28,r=2+rnd()*6;m.position.set(Math.sin(a)*r,.6+rnd()*1.8,Math.cos(a)*r);m.scale.setScalar(4+rnd()*4);m.userData={a,r,s:(rnd()-.5)*.05};scene.add(m);mists.push(m)}
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(2.4,3.2,7,40,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+    uniforms:{c:{value:new THREE.Color('#9fbfff')}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;varying vec2 u;void main(){gl_FragColor=vec4(c,pow(u.y,2.2)*.022);}'}));beam.position.y=3.5;scene.add(beam);
+
+  // The sculpture: N points that move between shapes
+  const N=small()?9000:16000,base=new Float32Array(N*3),seed=new Float32Array(N);
+  for(let i=0;i<N;i++)seed[i]=rnd();
+  const heart=()=>{const o=new Float32Array(N*3),f=(x,y,z)=>{const a=x*x+2.25*z*z+y*y-1;return a*a*a-x*x*y*y*y-.1125*z*z*y*y*y};
+    for(let i=0;i<N;i++){const d=V(g(),g(),g()).normalize();let lo=0,hi=2;for(let k=0;k<22;k++){const m=(lo+hi)/2;f(d.x*m,d.y*m,d.z*m)<0?lo=m:hi=m}const r=lo*(seed[i]<.82?1:Math.cbrt(rnd()));o.set([d.x*r*1.55,d.y*r*1.55+.15,d.z*r*1.55],i*3)}return o};
+  const scales=()=>{const o=new Float32Array(N*3);for(let i=0;i<N;i++){const k=rnd();let p;
+    if(k<.18){const a=rnd()*6.28,r=Math.sqrt(rnd())*.9;p=[Math.cos(a)*r,-1.55+rnd()*.12,Math.sin(a)*r]}
+    else if(k<.36){const a=rnd()*6.28;p=[Math.cos(a)*.07,-1.5+rnd()*2.9,Math.sin(a)*.07]}
+    else if(k<.5){p=[(rnd()*2-1)*1.6,1.35+g()*.04+Math.sin(rnd()*3)*.0,g()*.04]}
+    else if(k<.62){const s=rnd()<.5?-1:1,t=rnd(),side=rnd()<.5?-1:1;p=[s*1.5+side*.42*t,1.35-t*1.25,0]}
+    else if(k<.92){const s=rnd()<.5?-1:1,a=rnd()*6.28,r=Math.sqrt(rnd())*.55;p=[s*1.5+Math.cos(a)*r,.08+r*r*.5,Math.sin(a)*r]}
+    else{const a=rnd()*6.28,r=.12+rnd()*.05;p=[Math.cos(a)*r,1.55+Math.sin(a)*r,g()*.03]}
+    o.set([p[0]+g()*.012,p[1]+g()*.012,p[2]+g()*.012],i*3)}return o};
+  const globe=()=>{const o=new Float32Array(N*3);let i=0;while(i<N){if(rnd()<.16){const a=rnd()*6.28,v=V(Math.cos(a)*2.25,g()*.02,Math.sin(a)*.95).applyAxisAngle(V(0,0,1),-.32);o.set([v.x,v.y,v.z],i*3);i++;continue}
+      const d=V(g(),g(),g()).normalize(),lat=Math.asin(d.y),lon=Math.atan2(d.z,d.x);if(Math.sin(lat*7+lon*2)<-.25)continue;const r=1.45*(seed[i]<.85?1:.92+rnd()*.08);o.set([d.x*r,d.y*r,d.z*r],i*3);i++}return o};
+  const signal=()=>{const o=new Float32Array(N*3);for(let i=0;i<N;i++){const k=rnd();let p;
+    if(k<.55){const ring=Math.floor(rnd()*6),a=rnd()*6.28,r=.45+ring*.36+g()*.01;p=[Math.cos(a)*r,-1.45,Math.sin(a)*r*.98]}
+    else if(k<.85){const a=rnd()*6.28,h=rnd(),r=.11*(1-h*.6);p=[Math.cos(a)*r,-1.45+h*3,Math.sin(a)*r]}
+    else{const a=rnd()*6.28,h=rnd(),r=1.6+h*.3;p=[Math.cos(a)*r,-1.45+Math.sin(a*5)*.12*h+.08,Math.sin(a)*r]}
+    o.set(p,i*3)}return o};
+  const photo=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>{console.error('Portrait image did not load, showing the globe instead');res(null)};im.src='raja-portrait.png'});
+  const ones=new Float32Array(N).fill(1);let faceLum=ones;
+  // Halftone portrait: an even grid of dots, bigger where the photo is brighter.
+  let faceKind=new Float32Array(N);
+  const face=()=>{const c=document.createElement('canvas'),w=c.width=photo.width,h=c.height=photo.height,x=c.getContext('2d',{willReadFrequently:true});x.drawImage(photo,0,0);
+    const d=x.getImageData(0,0,w,h).data;
+    const at=(px,py)=>{px=Math.min(w-1,Math.max(0,px));py=Math.min(h-1,Math.max(0,py));return (py*w+px)*4};
+    const Lm=k=>(.2126*d[k]+.7152*d[k+1]+.0722*d[k+2])/255,all=[];for(let k=0;k<w*Math.floor(h*.55)*4;k+=4)if(d[k+3]>=128)all.push(Lm(k));all.sort((a,b)=>a-b);
+    const lo=all[Math.floor(all.length*.04)],hi=all[Math.floor(all.length*.99)];
+    const cols=small()?68:92,rows=Math.round(cols*h/w),Ht=4.2,Wd=Ht*w/h,o=new Float32Array(N*3),l=new Float32Array(N),kind=new Float32Array(N);
+    let i=0;
+    for(let r=0;r<rows&&i<N;r++)for(let q=0;q<cols&&i<N;q++){
+      const x0=q*w/cols,y0=r*h/rows,x1=(q+1)*w/cols,y1=(r+1)*h/rows;let sum=0,al=0,n=0;
+      for(let yy=Math.floor(y0);yy<y1;yy++)for(let xx=Math.floor(x0);xx<x1;xx++){const k=at(xx,yy);al+=d[k+3]/255;if(d[k+3]>=128)sum+=Lm(k);n++}
+      const cover=al/n,yy=(r+.5)/rows,dim=1,v=cover<.45?0:Math.min(1,Math.max(0,(sum/Math.max(1,n*cover)-lo)/(hi-lo)))*dim;
+      const odd=(r%2)*.5;o.set([((q+.5+odd*.0)/cols-.5)*Wd,(.5-(r+.5)/rows)*Ht+.35,v*.12],i*3);const rim=cover>=.45&&cover<.97?.6:0,vv=Math.max(Math.pow(v,1.15),rim*(yy>.5?1:.7));l[i]=vv<.03?0:vv*Math.min(1,cover*1.2);kind[i]=1;i++}
+    for(;i<N;i++){o.set([0,.35,0],i*3);l[i]=0;kind[i]=1}
+    faceLum=l;faceKind=kind;return o};
+  const shapes=[photo?face():globe(),heart(),scales(),signal()],zeros=new Float32Array(N),lums=[faceLum,ones,ones,ones],kinds=[photo?faceKind:zeros,zeros,zeros,zeros];
+  base.set(shapes[0]);
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(base,3));geo.setAttribute('seed',new THREE.BufferAttribute(seed,1));const lum=Float32Array.from(lums[0]),kd=Float32Array.from(kinds[0]);geo.setAttribute('lum',new THREE.BufferAttribute(lum,1));geo.setAttribute('kind',new THREE.BufferAttribute(kd,1));
+  const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+    uniforms:{t:{value:0},px:{value:gl.getPixelRatio()},stir:{value:0}},
+    vertexShader:`uniform float t,px,stir;attribute float seed,lum,kind;varying float a;
+      void main(){vec3 p=position;float w=sin(t*1.3+seed*40.)*.02+stir*sin(seed*91.+t*3.)*.35;p+=normalize(p+.001)*w*(1.-kind*.9);p.y+=stir*(seed-.5)*.6;
+        vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float s=mix(mix(1.1,3.4,pow(seed,6.)),5.3*pow(lum,.7),kind);gl_PointSize=s*px*(9./-mv.z);
+        a=mix((.72+.28*sin(t*2.+seed*60.))*lum,step(.02,lum)*(.82+.18*sin(t*1.5+seed*30.))*.97,kind);}`,
+    fragmentShader:`varying float a;void main(){vec2 d=gl_PointCoord-.5;float r=dot(d,d);if(r>.25)discard;gl_FragColor=vec4(vec3(.8,.88,1.),(1.-r*4.)*a*.5);}`});
+  const sculpt=new THREE.Points(geo,pmat);sculpt.position.y=2.35;sculpt.scale.setScalar(.9);scene.add(sculpt);
+  const mirror=new THREE.Points(geo,pmat);mirror.scale.set(.9,-.9,.9);mirror.position.y=.31*2-2.35;scene.add(mirror);
+  // Floating dust
+  const dust=new Float32Array(900*3);for(let i=0;i<900;i++)dust.set([g()*9,rnd()*7,g()*9],i*3);
+  const dmesh=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(dust,3)),new THREE.PointsMaterial({color:'#c9d8ff',size:.025,transparent:true,opacity:.5,depthWrite:false}));scene.add(dmesh);
+
+  // Post: bloom
+  const comp=new EffectComposer(gl);comp.addPass(new RenderPass(scene,cam));
+  const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.6,.5,.42);comp.addPass(bloom);comp.addPass(new OutputPass());
+
+  let W=1,H=1;
+  const size=()=>{W=innerWidth;H=innerHeight;gl.setSize(W,H,false);comp.setSize(W,H);bloom.resolution.set(W/2,H/2);cam.aspect=W/H;cam.fov=W<H?64:44;cam.updateProjectionMatrix()};
+  size();addEventListener('resize',size);
+
+  // Moving between exhibits
+  let target=0,from=shapes[0],fromL=lums[0],fromK=kinds[0],morph=1,camA=-.632,camTo=-.632,spinA=0,rotY=-.632;
+  // Intro: the portrait forms out of a swirling cloud of dots, top to bottom
+  const IS=new Float32Array(N*3),ID=new Float32Array(N),f0=shapes[0];
+  for(let i=0;i<N;i++){const th=rnd()*6.283,rr=3+rnd()*5.5;IS[i*3]=Math.cos(th)*rr;IS[i*3+1]=(rnd()-.5)*7+.35;IS[i*3+2]=Math.sin(th)*rr;
+    ID[i]=.45+Math.min(1,Math.max(0,(2.45-f0[i*3+1])/4.2))*1.15+seed[i]*.6}
+  let introT=-1,lift=entered?0:2.5;
+  onGo=i=>{if(i===target)return;if(introT>=0)introT=-2;from=base.slice();fromL=lum.slice();fromK=kd.slice();target=i;morph=0;camTo=-.632+i*.6283};
+  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5});
+
+  const lead=$('lead'),path=lead.querySelector('path'),dot=lead.querySelector('circle'),L=$('label'),P=V(0,0,0);
+  place=()=>{P.set(target===0?1.3:.55,target===0?1.75:.95,0).applyMatrix4(sculpt.matrixWorld).project(cam);const x=(P.x+1)/2*W,y=(1-P.y)/2*H;
+    const lw=L.offsetWidth,lx=small()?18:Math.min(W-lw-24,x+W*.12),ly=small()?Math.min(H-L.offsetHeight-130,y+H*.24):Math.max(90,y-H*.16);
+    L.style.transform=`translate(${lx}px,${ly}px)`;const ex=small()?lx+30:lx-10,ey=small()?ly-8:ly+L.offsetHeight*.45;
+    path.setAttribute('d',`M${x} ${y}L${small()?x:x+(ex-x)*.4} ${small()?ey:ey}L${ex} ${ey}`);dot.setAttribute('cx',x);dot.setAttribute('cy',y)};
+
+  let t0=performance.now(),time=0;
+  $('load').textContent=entered?'':'Ready — hold the circle, or press Enter';
+  gl.setAnimationLoop(now=>{
+    const dt=Math.min(.05,(now-t0)/1000);t0=now;time+=dt;
+    if(introT===-1&&wantIntro){wantIntro=false;introT=0}
+    if(introT>=0){introT+=dt;let done=true;const tl=lums[0],tk=kinds[0];
+      for(let i=0;i<N;i++){let q=(introT-ID[i])/1.6;if(q<1)done=false;q=q<0?0:q>1?1:q;const k=1-(1-q)**3,u=1-k,an=u*(2.6+seed[i]*2.4)+introT*.35*u,c=Math.cos(an),sn=Math.sin(an),j=i*3,sx=IS[j]*c-IS[j+2]*sn,sz=IS[j]*sn+IS[j+2]*c;
+        base[j]=f0[j]*k+sx*u;base[j+1]=f0[j+1]*k+IS[j+1]*u;base[j+2]=f0[j+2]*k+sz*u;
+        const fl=q>0&&q<1?Math.sin(Math.PI*q):0;lum[i]=Math.min(1.15,tl[i]*k+u*(.3+.4*seed[i])+fl*(tl[i]>0?.45:.2));kd[i]=tk[i]*k}
+      if(introT>2.5)reveal();
+      if(done){introT=-2;base.set(f0);lum.set(tl);kd.set(tk);reveal()}
+      geo.attributes.position.needsUpdate=geo.attributes.lum.needsUpdate=geo.attributes.kind.needsUpdate=true}
+    if(morph<1){morph=Math.min(1,morph+dt*(still?10:.85));const k=morph<.5?4*morph**3:1-(-2*morph+2)**3/2,to=shapes[target];
+      for(let i=0;i<N*3;i++)base[i]=from[i]+(to[i]-from[i])*k;const tl=lums[target],tk=kinds[target];for(let i=0;i<N;i++){lum[i]=fromL[i]+(tl[i]-fromL[i])*k;kd[i]=fromK[i]+(tk[i]-fromK[i])*k}geo.attributes.position.needsUpdate=geo.attributes.lum.needsUpdate=geo.attributes.kind.needsUpdate=true}
+    pmat.uniforms.t.value=time;pmat.uniforms.stir.value=Math.sin(Math.PI*morph)*(still?0:1);
+    spinA+=dt*(still?0:.18);const want=target===0?camA+(still?0:Math.sin(time*.5)*.07):spinA+target*.4;rotY+=(want-rotY)*Math.min(1,dt*2.5);sculpt.rotation.y=mirror.rotation.y=rotY;
+    camA+=(camTo-camA)*Math.min(1,dt*1.6);lift+=((entered?0:2.5)-lift)*Math.min(1,dt*(still?60:1.1));
+    const intro=entered?1:.0,r=small()?13:12.2,h=small()?2.4:1.9;
+    const a=camA+(still?0:mx*.12);cam.position.set(Math.sin(a)*r,h-(still?0:my*.5)+lift,Math.cos(a)*r);cam.lookAt(0,small()?1.25:2.55,0);
+    if(!entered){cam.position.y+=Math.sin(time*.3)*.1}
+    for(const m of mists){m.userData.a+=m.userData.s*dt;m.position.x=Math.sin(m.userData.a)*m.userData.r;m.position.z=Math.cos(m.userData.a)*m.userData.r}
+    dmesh.rotation.y=time*.02;grid.material.opacity=.7+.3*Math.sin(time*2.3);
+    comp.render();
+    if(entered)place();
+  });
+}
+</script>
+
+</body>
+</html>
