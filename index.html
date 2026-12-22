@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Raja Kumar, AI and software engineer</title>
-<meta name="description" content="Portfolio of Raja Kumar, a final-year AI and ML engineering student in Bangalore. Encrypted mobile apps, legal AI, deep learning and big data projects.">
+<meta name="description" content="Portfolio of Raja Kumar, a final-year AI and ML engineering student in Bangalore. Encrypted mobile apps, legal AI, a GitHub security scanner, deep learning and big data projects.">
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050608'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23cfe0ff' stroke-width='2' stroke-dasharray='2 2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -228,6 +228,25 @@ dt{font:400 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;c
   <div class="foot"><p>Next.js, Tailwind CSS, Django REST, LangChain, FAISS, ChromaDB, InLegalBERT, PostgreSQL</p></div>
 </div></dialog>
 
+<dialog id="scanmyrepo" aria-labelledby="t7"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
+  <p class="kind">Security tool, 2026</p><h2 id="t7">ScanMyRepo</h2>
+  <p class="lead">Paste a public GitHub link and see what’s unsafe in the code: leaked keys, packages with known vulnerabilities, and files that should never have been committed. Every finding comes with a plain-English explanation and a fix.</p>
+  <div class="acts" style="margin-top:28px"><a class="btn" href="https://scanmyrepo.vercel.app" target="_blank" rel="noopener">Try the live demo</a></div>
+  <p class="note">No sign-up. Try OWASP/NodeGoat, a training app that is insecure on purpose.</p>
+  <div class="shots">
+    <figure><img src="img/scan-summary.jpg" width="1280" height="853" loading="lazy" alt="ScanMyRepo results for OWASP/NodeGoat: 2 critical, 5 high, 4 medium and 0 low findings in 92 files, starting with a private key committed to source."><figcaption>A scan of OWASP/NodeGoat: 11 findings in 92 files, worst first.</figcaption></figure>
+    <figure><img src="img/scan-findings.jpg" width="1280" height="853" loading="lazy" alt="Finding cards for a private key and two vulnerable packages, underscore 1.8.3 and body-parser 1.15.1, each with an explanation and a fix."><figcaption>Each finding names the file, the advisories and what to do next.</figcaption></figure>
+  </div>
+  <div class="mr"><div class="flow" id="sflow" role="group" aria-label="Scan steps"></div><div class="mrout" id="sout" aria-live="polite"></div></div>
+  <p class="note" style="margin-top:28px">Follow that same NodeGoat scan from link to fix. Select a step.</p>
+  <div class="facts">
+    <div><h3>Reads code, never runs it</h3><p>The repo is downloaded as one archive and read in memory, with limits on file size and count. Any key it finds is masked before it reaches the screen.</p></div>
+    <div><h3>Works with or without AI</h3><p>With an API key, Claude explains each finding for a junior developer. Without one, as in the live demo, built-in explanations take over, so no finding is left bare.</p></div>
+    <div><h3>Honest about its limits</h3><p>It checks the latest version of the code, not its full history, and covers JavaScript and Python packages with pinned versions. Go, Rust and Java are next.</p></div>
+  </div>
+  <div class="foot"><p>Python, FastAPI, React, TypeScript, Tailwind CSS, OSV.dev, Claude API, Vercel</p><div class="acts"><a class="btn" href="https://scanmyrepo.vercel.app" target="_blank" rel="noopener">Try the live demo</a><a class="btn line" href="https://github.com/Rajakumar45/ScanMyRepo" target="_blank" rel="noopener">Code on GitHub</a></div></div>
+</div></dialog>
+
 <dialog id="spam" aria-labelledby="t5"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
   <p class="kind">7th-semester project, deep learning</p><h2 id="t5">Spam Message Detection with LSTM</h2>
   <p class="lead">A web app that reads a text message or an email and says whether it’s spam, with a confidence score. It runs on your own computer, and it can watch a real inbox without changing anything in it.</p>
@@ -281,15 +300,15 @@ dt{font:400 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;c
     <div><dt>Languages</dt><dd>Python, C++, TypeScript, JavaScript</dd></div>
     <div><dt>AI and ML</dt><dd>Retrieval-augmented generation, NLP, LSTM networks, TensorFlow, Keras, LangChain, InLegalBERT, FAISS, ChromaDB</dd></div>
     <div><dt>Web and mobile</dt><dd>React, Next.js, Tailwind CSS, React Native with Expo</dd></div>
-    <div><dt>Backend</dt><dd>Django, Django REST Framework, Flask, Supabase, PostgreSQL, SQLite</dd></div>
+    <div><dt>Backend</dt><dd>Django, Django REST Framework, FastAPI, Flask, Supabase, PostgreSQL, SQLite</dd></div>
     <div><dt>Data</dt><dd>MapReduce, Hadoop Streaming, Streamlit, Chart.js</dd></div>
     <div><dt>Certificates</dt><dd>Ethical Hacking (HackerX), Embedded Systems (Simplilearn), Claude Certification (Anthropic)</dd></div>
     <div><dt>I speak</dt><dd>English, Hindi, Kannada</dd></div>
   </dl>
 </div></dialog>
 
-<dialog id="contact" aria-labelledby="t5"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
-  <h2 id="t5">Have a team I should join?</h2>
+<dialog id="contact" aria-labelledby="t8"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
+  <h2 id="t8">Have a team I should join?</h2>
   <a class="mail" href="mailto:rajakumar524P@gmail.com">rajakumar524P@gmail.com</a>
   <div class="acts"><a class="btn" href="mailto:rajakumar524P@gmail.com?subject=Internship">Email me</a><a class="btn line" href="https://www.linkedin.com/in/raja-kumar-922a7128b" target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href="https://github.com/Rajakumar45">GitHub</a></div>
 </div></dialog>
@@ -316,9 +335,19 @@ const MR=[
   ['Shuffle and sort','A hash of the key, crc32(key) % R, picks the reducer, so every pair for this customer lands in the same place.','("C001|Riya", (2000, 2))  from mapper 1\n("C001|Riya", (500, 1))   from mapper 3\n→ reducer 2'],
   ['Reduce','The reducer adds the partial totals and works out the average order.','("C001|Riya", [(2000,2), (500,1)])\n→ total 2500 over 3 orders, average 833.33']
 ];
-if($('flow')){const pick=i=>{for(const b of $('flow').children)b.setAttribute('aria-pressed',b.dataset.i==i);const m=MR[i];$('mrout').innerHTML='';
-    const h=document.createElement('h3'),c=document.createElement('code'),p=document.createElement('p');h.textContent=`Step ${i+1}: ${m[0]}`;c.textContent=m[2];p.textContent=m[1];$('mrout').append(h,c,p)};
-  MR.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.innerHTML=`<span>0${i+1}</span>`;b.append(m[0]);b.onclick=()=>pick(i);$('flow').append(b)});pick(0)}
+function steps(flow,out,data){const F=$(flow),O=$(out),pick=i=>{for(const b of F.children)b.setAttribute('aria-pressed',b.dataset.i==i);const m=data[i];O.innerHTML='';
+    const h=document.createElement('h3'),c=document.createElement('code'),p=document.createElement('p');h.textContent=`Step ${i+1}: ${m[0]}`;c.textContent=m[2];p.textContent=m[1];O.append(h,c,p)};
+  data.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.innerHTML=`<span>0${i+1}</span>`;b.append(m[0]);b.onclick=()=>pick(i);F.append(b)});pick(0)}
+steps('flow','mrout',MR);
+
+// ScanMyRepo: a real scan of OWASP/NodeGoat, step by step
+steps('sflow','sout',[
+  ['Fetch','The repo comes down from GitHub as a single archive. Images, build folders and very large files are skipped.','OWASP/NodeGoat\n→ 92 text files to check'],
+  ['Find secrets','Every line is checked against 11 patterns, from AWS and GitHub keys to hard-coded passwords. Obvious placeholders are ignored.','artifacts/cert/server.key:1\n→ critical  Private key\nconfig/env/all.js:8\n→ medium    Hard-coded secret\n+ 2 more'],
+  ['Check packages','Versions in package.json and requirements.txt are looked up in the OSV.dev vulnerability database. Each package is rated by the worst advisory published against it.','underscore@1.8.3\n→ critical  2 advisories\nmarked@0.3.5\n→ high      6 advisories\n+ 5 more'],
+  ['Check files','It looks for files that should stay private, such as .env files and SSH keys, and for a missing .gitignore.','.env, id_rsa, credentials.json …\n→ none found'],
+  ['Explain and sort','Findings are sorted worst first, each with a reason it matters and a fix.','2 critical, 5 high, 4 medium\nFix for the private key:\n→ replace it now. Deleting it in a new commit doesn’t remove it from git history.']
+]);
 
 const bubble=(box,text,me)=>{const p=document.createElement('p');p.textContent=text;if(me)p.className='me';$(box).append(p);while($(box).children.length>4)$(box).firstChild.remove()};
 const b64=u=>btoa(String.fromCharCode(...u));
@@ -356,6 +385,7 @@ const EX=[
   {id:'about',tag:'About — Bangalore',title:'Raja Kumar',sub:'AI and software engineer',go:'+ Read more'},
   {id:'otu',tag:'Personal project — 2026',title:'Our Tiny Universe',sub:'Private app for couples living far apart',go:'+ View project'},
   {id:'legalease',tag:'B.E. major project — in development',title:'LegalEase',sub:'Legal AI that shows its sources',go:'+ View project'},
+  {id:'scanmyrepo',tag:'Security tool — live demo',title:'ScanMyRepo',sub:'Finds leaked keys and unsafe packages',go:'+ View project'},
   {id:'spam',tag:'7th-semester project — deep learning',title:'Spam Detection',sub:'An LSTM that flags scam messages',go:'+ View project'},
   {id:'transactions',tag:'Solo big data project — MapReduce',title:'Transactions',sub:'50,000 purchases, analysed with MapReduce',go:'+ View project'},
   {id:'contact',tag:'Open to internships',title:'Get in touch',sub:'Email, LinkedIn or GitHub',go:'+ Contact'}
@@ -465,7 +495,7 @@ async function world(THREE,RoomEnvironment,EffectComposer,RenderPass,UnrealBloom
     const t=V(Math.cos(a),0,-Math.sin(a));for(let k=-1;k<=1;k++)bush(x+t.x*k*.8,.6,z+t.z*k*.8,.38,150)}
   const tree=(x,z,h)=>{const cu=new THREE.CatmullRomCurve3([V(x,.5,z),V(x+.3,h*.4,z+.1),V(x-.2,h*.7,z-.2),V(x+.25,h,z)]);const tr=new THREE.Mesh(new THREE.TubeGeometry(cu,20,.09,8),new THREE.MeshStandardMaterial({color:'#3a2e25',roughness:.9}));scene.add(tr);
     for(let k=0;k<5;k++){const p=cu.getPointAt(.55+k*.1);bush(p.x+g()*.9,p.y+.2,p.z+g()*.9,.55,190)}};
-  tree(-6.4,-5.2,4.6);tree(-8.4,-1.1,5);tree(-1.5,-8.6,4);
+  tree(-6.4,-5.2,4.6);tree(-8.4,-1.1,5);tree(-4.7,-7.2,4);
   const im=new THREE.InstancedMesh(blob,leaf,leaves.length);leaves.forEach((m,i)=>im.setMatrixAt(i,m));scene.add(im);
 
   // Light
@@ -506,6 +536,14 @@ async function world(THREE,RoomEnvironment,EffectComposer,RenderPass,UnrealBloom
     else if(k<.9){p=[(rnd()*2-1)*W,(rnd()*2-1)*H+cy,z]}
     else{p=[rnd()<.5?-W:W,(rnd()<.5?-H:H)+cy,(rnd()*2-1)*Dp]}
     o.set(p,i*3)}return o};
+  const shield=()=>{const o=new Float32Array(N*3),T=1.4,B=-1.6,W=1.3,hw=y=>{const t=(T-y)/(T-B),u=Math.max(0,(t-.3)/.7);return W*(1-u*u)},top=x=>T+.2*(1-Math.abs(x)/W);
+    for(let i=0;i<N;i++){const k=rnd(),z=(rnd()<.5?-1:1)*.13,sd=rnd()<.5?-1:1;let p;
+      if(k<.34){const y=B+rnd()*(T-B);p=[sd*hw(y),y,z]}
+      else if(k<.46){const x=(rnd()*2-1)*W;p=[x,top(x),z]}
+      else if(k<.58){const y=B+rnd()*(T-B);p=[sd*hw(y)*.84,y*.84-.01,.14]}
+      else if(k<.76){const t=rnd()*1.65,w=(rnd()-.5)*.17;p=t<.5?[-.58+t*.84+w*.7,-.02-t*.96+w*.7,.17+g()*.03]:[-.16+(t-.5)*.76+w*.7,-.5+(t-.5)*1.02-w*.7,.17+g()*.03]}
+      else{const y=B+rnd()*(T-B);p=[(rnd()*2-1)*hw(y),y,z]}
+      o.set([p[0]+g()*.012,p[1]+.2+g()*.012,p[2]],i*3)}return o};
   const bars=()=>{const o=new Float32Array(N*3),hs=[.8,1.3,1.05,1.75,1.5,2.3,2.05,2.85],B=-1.45,w=.27,gp=.4,tot=hs.reduce((a,b)=>a+b+.4,0);
     for(let i=0;i<N;i++){const k=rnd();let p;
       if(k<.12)p=[(rnd()*2-1)*1.8,B,(rnd()*2-1)*.8];
@@ -533,7 +571,7 @@ async function world(THREE,RoomEnvironment,EffectComposer,RenderPass,UnrealBloom
       const odd=(r%2)*.5;o.set([((q+.5+odd*.0)/cols-.5)*Wd,(.5-(r+.5)/rows)*Ht+.35,v*.12],i*3);const rim=cover>=.45&&cover<.97?.6:0,vv=Math.max(Math.pow(v,1.15),rim*(yy>.5?1:.7));l[i]=vv<.03?0:vv*Math.min(1,cover*1.2);kind[i]=1;i++}
     for(;i<N;i++){o.set([0,.35,0],i*3);l[i]=0;kind[i]=1}
     faceLum=l;faceKind=kind;return o};
-  const shapes=[photo?face():globe(),heart(),scales(),mail(),bars(),signal()],zeros=new Float32Array(N),lums=[faceLum,ones,ones,ones,ones,ones],kinds=[photo?faceKind:zeros,zeros,zeros,zeros,zeros,zeros];
+  const shapes=[photo?face():globe(),heart(),scales(),shield(),mail(),bars(),signal()],zeros=new Float32Array(N),lums=[faceLum,ones,ones,ones,ones,ones,ones],kinds=[photo?faceKind:zeros,zeros,zeros,zeros,zeros,zeros,zeros];
   base.set(shapes[0]);
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(base,3));geo.setAttribute('seed',new THREE.BufferAttribute(seed,1));const lum=Float32Array.from(lums[0]),kd=Float32Array.from(kinds[0]);geo.setAttribute('lum',new THREE.BufferAttribute(lum,1));geo.setAttribute('kind',new THREE.BufferAttribute(kd,1));
   const pmat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
@@ -588,7 +626,7 @@ async function world(THREE,RoomEnvironment,EffectComposer,RenderPass,UnrealBloom
     if(morph<1){morph=Math.min(1,morph+dt*(still?10:.85));const k=morph<.5?4*morph**3:1-(-2*morph+2)**3/2,to=shapes[target];
       for(let i=0;i<N*3;i++)base[i]=from[i]+(to[i]-from[i])*k;const tl=lums[target],tk=kinds[target];for(let i=0;i<N;i++){lum[i]=fromL[i]+(tl[i]-fromL[i])*k;kd[i]=fromK[i]+(tk[i]-fromK[i])*k}geo.attributes.position.needsUpdate=geo.attributes.lum.needsUpdate=geo.attributes.kind.needsUpdate=true}
     pmat.uniforms.t.value=time;pmat.uniforms.stir.value=Math.sin(Math.PI*morph)*(still?0:1);
-    spinA+=dt*(still?0:.18);const want=target===0?camA+(still?0:Math.sin(time*.5)*.07):target===3?camA+(still?0:Math.sin(time*.6)*.45):spinA+target*.4;rotY+=(want-rotY)*Math.min(1,dt*2.5);sculpt.rotation.y=mirror.rotation.y=rotY;
+    spinA+=dt*(still?0:.18);const want=target===0?camA+(still?0:Math.sin(time*.5)*.07):target===3||target===4?camA+(still?0:Math.sin(time*.6)*.45):spinA+target*.4;rotY+=(want-rotY)*Math.min(1,dt*2.5);sculpt.rotation.y=mirror.rotation.y=rotY;
     camA+=(camTo-camA)*Math.min(1,dt*1.6);lift+=((entered?0:2.5)-lift)*Math.min(1,dt*(still?60:1.1));
     const intro=entered?1:.0,r=small()?13:12.2,h=small()?2.4:1.9;
     const a=camA+(still?0:mx*.12);cam.position.set(Math.sin(a)*r,h-(still?0:my*.5)+lift,Math.cos(a)*r);cam.lookAt(0,small()?1.25:2.55,0);
