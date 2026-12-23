@@ -138,13 +138,6 @@ h3{font-size:clamp(16px,1.4vw,19px);line-height:1.35;margin-bottom:10px;font-wei
 .scr button{width:46px;height:46px;flex:none;border-radius:50%;background:#dfe9ff;color:#0a0e16;display:grid;place-items:center}
 .cipher{font:400 clamp(15px,1.5vw,20px)/1.55 var(--mono);color:#9fc0ff;overflow-wrap:anywhere;min-height:7.5em;border-block:1px solid var(--line);padding:16px 0;text-shadow:0 0 18px #6f9cff66}
 
-.desk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(40px,5vw,70px)}
-.paper{background:#f4f5f7;color:#0a0a0b;padding:clamp(20px,3vw,42px);box-shadow:0 30px 80px #000}
-.paper button{display:block;width:calc(100% + 24px);text-align:left;padding:12px;margin:0 -12px 6px}
-.paper button:hover{background:#e6eaf3}.paper button[aria-pressed=true]{background:#d9e1f2}
-mark{background:#ffc9b5;color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 0}.ok mark{background:none}
-.read p{font-size:18px;color:#c9d0da}.read h3{font-size:clamp(22px,2.4vw,32px)}
-
 dl{margin-top:44px}
 dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 30px;padding:20px 0;border-top:1px solid var(--line)}
 dl div:last-child{border-bottom:1px solid var(--line)}
@@ -153,7 +146,7 @@ dt{font:400 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;c
 
 @media(max-width:860px){
   .mr,.shots{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .facts,.desk{grid-template-columns:minmax(0,1fr)}
+ .facts{grid-template-columns:minmax(0,1fr)}
  .relay{grid-template-columns:minmax(0,340px);justify-content:center}.scr{min-height:290px}.cipher{min-height:6em}
  dl div{grid-template-columns:minmax(0,1fr)}
 }
@@ -216,16 +209,21 @@ dt{font:400 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;c
 </div></dialog>
 
 <dialog id="legalease" aria-labelledby="t2"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
-  <p class="kind">B.E. major project, team of four, in development</p><h2 id="t2">LegalEase</h2>
-  <p class="lead">Legal help that shows its sources. Ask a question or upload a contract, and the right AI agent picks it up.</p>
-  <div class="desk"><div class="paper"><h3>Service agreement</h3><div id="clauses"></div></div><div class="read" id="read" aria-live="polite"></div></div>
-  <p class="note" style="margin-top:34px">An illustration of the document audit, using a sample contract and hand-written results. Select a clause.</p>
-  <div class="facts">
-    <div><h3>One orchestrator, four agents</h3><p>It works out what the user wants, then routes to statute Q&amp;A, document risk audit, section explanation or a lawyer.</p></div>
-    <div><h3>Answers tied to the law</h3><p>Documents are extracted, with OCR as a fallback, then chunked and embedded. Replies draw on retrieved legal text and cite the section.</p></div>
-    <div><h3>Personal details stay out</h3><p>The design scrubs identifying information before any outside model is called, and supports anonymous sessions.</p></div>
+  <p class="kind">B.E. major project, team of four, 2026</p><h2 id="t2">LegalEase</h2>
+  <p class="lead">An AI legal assistant for Indian law. Tell it what happened in your own words, and it asks the right questions, finds the law that applies and lays out what to do next.</p>
+  <div class="acts" style="margin-top:28px"><a class="btn" href="https://legalease-pi.vercel.app" target="_blank" rel="noopener">Try the live app</a></div>
+  <p class="note">Free, no sign-up. General legal information, not legal advice.</p>
+  <div class="shots">
+    <figure><img src="img/legalease-chat.jpg" width="1280" height="853" loading="lazy" alt="LegalEase chat: a user says they shared an OTP and lost ₹45,000. The reply names it as cyber fraud, says to call 1930 and the bank now, and asks for the transaction ID."><figcaption>Urgent things first: a bank fraud gets the 1930 helpline before anything else.</figcaption></figure>
+    <figure><img src="img/legalease-laws.jpg" width="1280" height="853" loading="lazy" alt="The Statutory Explorer, listing 12 Acts with 3,486 sections and articles. Sections of the Bharatiya Nyaya Sanhita show their old IPC numbers."><figcaption>12 Acts and 3,486 sections to search, with old IPC numbers beside the new ones.</figcaption></figure>
   </div>
-  <div class="foot"><p>Next.js, Tailwind CSS, Django REST, LangChain, FAISS, ChromaDB, InLegalBERT, PostgreSQL</p></div>
+  <ol class="pipe" aria-label="How a question is handled, in order"><li>Triage<small>Danger or live fraud</small></li><li>Find issues<small>One to three per story</small></li><li>Retrieve<small>Matching sections</small></li><li>Check<small>Drop poor matches</small></li><li>Reply<small>Gemini, using the notes</small></li></ol>
+  <div class="facts">
+    <div><h3>Research before the reply</h3><p>A retrieval engine in TypeScript runs in the browser. It scores the sections, rejects any whose key facts are missing, and hands its notes to the AI. If the AI is unavailable, the engine answers alone.</p></div>
+    <div><h3>Knows the law changed</h3><p>New criminal codes replaced the IPC, CrPC and Evidence Act on 1 July 2024. LegalEase checks when something happened and uses the right set.</p></div>
+    <div><h3>More than a chat</h3><p>It drafts seven kinds of notice and complaint, explains uploaded PDFs, tracks court cases and holds 65 landmark judgments. It also speaks several Indian languages.</p></div>
+  </div>
+  <div class="foot"><p>Next.js, React, TypeScript, Tailwind CSS, Google Gemini, Capacitor for Android and iOS, Vercel</p><div class="acts"><a class="btn" href="https://legalease-pi.vercel.app" target="_blank" rel="noopener">Try the live app</a></div></div>
 </div></dialog>
 
 <dialog id="scanmyrepo" aria-labelledby="t7"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
@@ -282,13 +280,13 @@ dt{font:400 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;c
 <dialog id="about" aria-labelledby="t3"><div class="x"><a href="#">Back to the courtyard</a></div><div class="in">
   <h2 id="t3">Curious about the whole stack</h2>
   <p class="lead">I’m studying computer science with AI and ML at AMC Engineering College in Bangalore, graduating in 2027. I like problems where the model, the interface and the security all have to hold up together.</p>
-  <p class="lead" style="margin-top:22px">I build things end to end and ship them. My couples app went from first commit to an Android release in ten days, and my team’s legal assistant makes every AI answer show the law it came from.</p>
+  <p class="lead" style="margin-top:22px">I build things end to end and ship them. My couples app went from first commit to an Android release in ten days, and my team’s legal assistant is live, explaining Indian law in plain language.</p>
   <div class="facts">
-    <div><h3>What I build</h3><p>AI systems that cite their sources: retrieval pipelines, document parsing with OCR, and clause classifiers that flag risky contract terms in plain language.</p></div>
-    <div><h3>Where I go deep</h3><p>Privacy and security. End-to-end encrypted chat, row-level security on every table, notifications without message text, and personal data stripped out before it reaches an outside AI model.</p></div>
+    <div><h3>What I build</h3><p>AI that works from real sources: a retrieval engine over Indian law, an assistant that explains contracts and notices, and deep learning models that catch spam.</p></div>
+    <div><h3>Where I go deep</h3><p>Privacy and security. End-to-end encrypted chat, row-level security on every table, notifications without message text, and a scanner that finds leaked keys in public code.</p></div>
     <div><h3>How I work</h3><p>From the database to the app store: React Native and Expo, Next.js, Django and Supabase. I write my own native modules when a library falls short, and audit privacy, accessibility and licences before launch.</p></div>
     <div><h3>What I’ve shipped</h3><p>Our Tiny Universe, on Android and iOS: encrypted chat, 25 real-time two-player games, shared Spotify listening, and a doodle board.</p></div>
-    <div><h3>What I’m building now</h3><p>LegalEase, with a team of four. An orchestrator reads each question and sends it to the right agent: law Q&amp;A, a contract audit, a plain explanation of a section, or a real lawyer.</p></div>
+    <div><h3>What I’ve built in a team</h3><p>LegalEase, my major project with three teammates. It chats about a legal problem, finds the sections that apply, drafts notices and complaints, and is live for anyone to use.</p></div>
     <div><h3>What I’m looking for</h3><p>An AI or software engineering internship, with a team shipping real products. I’m based in Bangalore, open to remote work, and speak English, Hindi and Kannada.</p></div>
   </div>
   <div class="acts" style="margin-top:48px"><a class="btn" href="#skills">See my skills</a><a class="btn line" href="https://www.linkedin.com/in/raja-kumar-922a7128b" target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href="https://github.com/Rajakumar45">GitHub</a></div>
@@ -368,14 +366,6 @@ async function send(text){
 $('send').addEventListener('submit',e=>{e.preventDefault();const t=$('text').value.trim();if(t){$('text').value='';send(t)}});
 (async()=>{for(const m of ['Landed safely','Chess tonight? Your move first','Goodnight from Bangalore'])await send(m)})();
 
-const clauses=[
-  ['The Provider may end this agreement at any time, without notice.','High risk: termination','The other side can walk away overnight, and you get no time to find a replacement. Ask for the same notice period on both sides.'],
-  ['The Client’s liability under this agreement is unlimited.','High risk: liability','One mistake could cost more than the whole contract is worth. A cap, often tied to the fees paid, is the usual fix.'],
-  ['Invoices are payable within 30 days of receipt.','Low risk: payment','A common payment window with a clear start date. Nothing here needs attention.']
-];
-$('clauses').innerHTML=clauses.map((c,i)=>`<button type="button" class="${i==2?'ok':''}" data-i="${i}"><mark>${i+1}. ${c[0]}</mark></button>`).join('');
-const pick=i=>{for(const b of $('clauses').children)b.setAttribute('aria-pressed',b.dataset.i==i);$('read').innerHTML=`<h3>${clauses[i][1]}</h3><p>${clauses[i][2]}</p>`};
-$('clauses').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.i)});pick(0);
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
@@ -384,7 +374,7 @@ const $=id=>document.getElementById(id);
 const EX=[
   {id:'about',tag:'About — Bangalore',title:'Raja Kumar',sub:'AI and software engineer',go:'+ Read more'},
   {id:'otu',tag:'Personal project — 2026',title:'Our Tiny Universe',sub:'Private app for couples living far apart',go:'+ View project'},
-  {id:'legalease',tag:'B.E. major project — in development',title:'LegalEase',sub:'Legal AI that shows its sources',go:'+ View project'},
+  {id:'legalease',tag:'B.E. major project — live app',title:'LegalEase',sub:'Indian law, explained in plain language',go:'+ View project'},
   {id:'scanmyrepo',tag:'Security tool — live demo',title:'ScanMyRepo',sub:'Finds leaked keys and unsafe packages',go:'+ View project'},
   {id:'spam',tag:'7th-semester project — deep learning',title:'Spam Detection',sub:'An LSTM that flags scam messages',go:'+ View project'},
   {id:'transactions',tag:'Solo big data project — MapReduce',title:'Transactions',sub:'50,000 purchases, analysed with MapReduce',go:'+ View project'},
